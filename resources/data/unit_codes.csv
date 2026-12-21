@@ -1,0 +1,1828 @@
+code,name,deprecated
+10,group,no
+11,outfit,no
+13,ration,no
+14,shot,no
+15,"stick, military",no
+1I,fixed rate,no
+20,twenty foot container,no
+21,forty foot container,no
+22,decilitre per gram,no
+23,gram per cubic centimetre,no
+24,theoretical pound,no
+25,gram per square centimetre,no
+27,theoretical ton,no
+28,kilogram per square metre,no
+2A,radian per second,no
+2B,radian per second squared,no
+2C,roentgen,no
+2G,volt AC,no
+2H,volt DC,no
+2I,British thermal unit (international table) per hour,no
+2J,cubic centimetre per second,no
+2K,cubic foot per hour,no
+2L,cubic foot per minute,no
+2M,centimetre per second,no
+2N,decibel,no
+2P,kilobyte,no
+2Q,kilobecquerel,no
+2R,kilocurie,no
+2U,megagram,no
+2X,metre per minute,no
+2Y,milliroentgen,no
+2Z,millivolt,no
+33,kilopascal square metre per gram,no
+34,kilopascal per millimetre,no
+35,millilitre per square centimetre second,no
+37,ounce per square foot,no
+38,"ounce per square foot per 0,01inch",no
+3B,megajoule,no
+3C,manmonth,no
+40,millilitre per second,no
+41,millilitre per minute,no
+4C,centistokes,no
+4G,microlitre,no
+4H,micrometre (micron),no
+4K,milliampere,no
+4L,megabyte,no
+4M,milligram per hour,no
+4N,megabecquerel,no
+4O,microfarad,no
+4P,newton per metre,no
+4Q,ounce inch,no
+4R,ounce foot,no
+4T,picofarad,no
+4U,pound per hour,no
+4W,ton (US) per hour,no
+4X,kilolitre per hour,no
+56,sitas,no
+57,mesh,no
+58,net kilogram,no
+59,part per million,no
+5A,barrel (US) per minute,no
+5B,batch,no
+5E,MMSCF/day,no
+5J,hydraulic horse power,no
+60,percent weight,no
+61,part per billion (US),no
+64,"pound per square inch, gauge",yes
+66,oersted,yes
+74,millipascal,no
+76,gauss,yes
+77,milli-inch,no
+78,kilogauss,yes
+80,pound per square inch absolute,no
+81,henry,no
+84,kilopound-force per square inch,yes
+85,foot pound-force,no
+87,pound per cubic foot,no
+89,poise,no
+91,stokes,no
+A1,15 °C calorie,yes
+A10,ampere square metre per joule second,no
+A11,angstrom,no
+A12,astronomical unit,no
+A13,attojoule,no
+A14,barn,no
+A15,barn per electronvolt,no
+A16,barn per steradian electronvolt,no
+A17,barn per steradian,no
+A18,becquerel per kilogram,no
+A19,becquerel per cubic metre,no
+A2,ampere per centimetre,no
+A20,British thermal unit (international table) per second square foot degree Rankine,no
+A21,British thermal unit (international table) per pound degree Rankine,no
+A22,British thermal unit (international table) per second foot degree Rankine,no
+A23,British thermal unit (international table) per hour square foot degree Rankine,no
+A24,candela per square metre,no
+A25,cheval vapeur,yes
+A26,coulomb metre,no
+A27,coulomb metre squared per volt,no
+A28,coulomb per cubic centimetre,no
+A29,coulomb per cubic metre,no
+A3,ampere per millimetre,no
+A30,coulomb per cubic millimetre,no
+A31,coulomb per kilogram second,no
+A32,coulomb per mole,no
+A33,coulomb per square centimetre,no
+A34,coulomb per square metre,no
+A35,coulomb per square millimetre,no
+A36,cubic centimetre per mole,no
+A37,cubic decimetre per mole,no
+A38,cubic metre per coulomb,no
+A39,cubic metre per kilogram,no
+A4,ampere per square centimetre,no
+A40,cubic metre per mole,no
+A41,ampere per square metre,no
+A42,curie per kilogram,no
+A43,deadweight tonnage,no
+A44,decalitre,no
+A45,decametre,no
+A47,decitex,no
+A48,degree Rankine,no
+A49,denier,no
+A5,ampere square metre,no
+A50,dyne second per cubic centimetre,yes
+A51,dyne second per centimetre,yes
+A52,dyne second per centimetre to the fifth power,yes
+A53,electronvolt,no
+A54,electronvolt per metre,no
+A55,electronvolt square metre,no
+A56,electronvolt square metre per kilogram,no
+A57,erg,yes
+A58,erg per centimetre,yes
+A59,8-part cloud cover,no
+A6,ampere per square metre kelvin squared,no
+A60,erg per cubic centimetre,yes
+A61,erg per gram,yes
+A62,erg per gram second,yes
+A63,erg per second,yes
+A64,erg per second square centimetre,yes
+A65,erg per square centimetre second,yes
+A66,erg square centimetre,yes
+A67,erg square centimetre per gram,yes
+A68,exajoule,no
+A69,farad per metre,no
+A7,ampere per square millimetre,no
+A70,femtojoule,no
+A71,femtometre,no
+A73,foot per second squared,no
+A74,foot pound-force per second,no
+A75,freight ton,no
+A76,gal,no
+A77,Gaussian CGS (Centimetre-Gram-Second system) unit of displacement,yes
+A78,Gaussian CGS (Centimetre-Gram-Second system) unit of electric current,yes
+A79,Gaussian CGS (Centimetre-Gram-Second system) unit of electric charge,yes
+A8,ampere second,no
+A80,Gaussian CGS (Centimetre-Gram-Second system) unit of electric field strength,yes
+A81,Gaussian CGS (Centimetre-Gram-Second system) unit of electric polarization,yes
+A82,Gaussian CGS (Centimetre-Gram-Second system) unit of electric potential,yes
+A83,Gaussian CGS (Centimetre-Gram-Second system) unit of magnetization,yes
+A84,gigacoulomb per cubic metre,no
+A85,gigaelectronvolt,no
+A86,gigahertz,no
+A87,gigaohm,no
+A88,gigaohm metre,no
+A89,gigapascal,no
+A9,rate,no
+A90,gigawatt,no
+A91,gon,no
+A93,gram per cubic metre,no
+A94,gram per mole,no
+A95,gray,no
+A96,gray per second,no
+A97,hectopascal,no
+A98,henry per metre,no
+A99,bit,no
+AA,ball,no
+AB,bulk pack,no
+ACR,acre,no
+ACT,activity,no
+AD,byte,no
+AE,ampere per metre,no
+AH,additional minute,no
+AI,average minute per call,no
+AK,fathom,no
+AL,access line,no
+AMH,ampere hour,no
+AMP,ampere,no
+ANN,year,no
+APZ,troy ounce or apothecary ounce,no
+AQ,anti-hemophilic factor (AHF) unit,no
+ARE,are,yes
+AS,assortment,no
+ASM,alcoholic strength by mass,no
+ASU,alcoholic strength by volume,no
+ATM,standard atmosphere,no
+ATT,technical atmosphere,yes
+AWG,american wire gauge,no
+AY,assembly,no
+AZ,British thermal unit (international table) per pound,no
+B1,barrel (US) per day,no
+B10,bit per second,no
+B11,joule per kilogram kelvin,no
+B12,joule per metre,no
+B13,joule per square metre,no
+B14,joule per metre to the fourth power,no
+B15,joule per mole,no
+B16,joule per mole kelvin,no
+B17,credit,no
+B18,joule second,no
+B19,digit,no
+B20,joule square metre per kilogram,no
+B21,kelvin per watt,no
+B22,kiloampere,no
+B23,kiloampere per square metre,no
+B24,kiloampere per metre,no
+B25,kilobecquerel per kilogram,no
+B26,kilocoulomb,no
+B27,kilocoulomb per cubic metre,no
+B28,kilocoulomb per square metre,no
+B29,kiloelectronvolt,no
+B3,batting pound,no
+B30,gibibit,no
+B31,kilogram metre per second,no
+B32,kilogram metre squared,no
+B33,kilogram metre squared per second,no
+B34,kilogram per cubic decimetre,no
+B35,kilogram per litre,no
+B36,calorie (thermochemical) per gram,yes
+B37,kilogram-force,yes
+B38,kilogram-force metre,yes
+B39,kilogram-force metre per second,yes
+B4,"barrel, imperial",no
+B40,kilogram-force per square metre,yes
+B41,kilojoule per kelvin,no
+B42,kilojoule per kilogram,no
+B43,kilojoule per kilogram kelvin,no
+B44,kilojoule per mole,no
+B45,kilomole,no
+B46,kilomole per cubic metre,no
+B47,kilonewton,no
+B48,kilonewton metre,no
+B49,kiloohm,no
+B50,kiloohm metre,no
+B51,kilopond,yes
+B52,kilosecond,no
+B53,kilosiemens,no
+B54,kilosiemens per metre,no
+B55,kilovolt per metre,no
+B56,kiloweber per metre,no
+B57,light year,no
+B58,litre per mole,no
+B59,lumen hour,no
+B60,lumen per square metre,no
+B61,lumen per watt,no
+B62,lumen second,no
+B63,lux hour,no
+B64,lux second,no
+B65,maxwell,yes
+B66,megaampere per square metre,no
+B67,megabecquerel per kilogram,no
+B68,gigabit,no
+B69,megacoulomb per cubic metre,no
+B7,cycle,no
+B70,megacoulomb per square metre,no
+B71,megaelectronvolt,no
+B72,megagram per cubic metre,no
+B73,meganewton,no
+B74,meganewton metre,no
+B75,megaohm,no
+B76,megaohm metre,no
+B77,megasiemens per metre,no
+B78,megavolt,no
+B79,megavolt per metre,no
+B8,joule per cubic metre,no
+B80,gigabit per second,no
+B81,reciprocal metre squared reciprocal second,no
+B82,inch per linear foot,no
+B83,metre to the fourth power,no
+B84,microampere,no
+B85,microbar,no
+B86,microcoulomb,no
+B87,microcoulomb per cubic metre,no
+B88,microcoulomb per square metre,no
+B89,microfarad per metre,no
+B90,microhenry,no
+B91,microhenry per metre,no
+B92,micronewton,no
+B93,micronewton metre,no
+B94,microohm,no
+B95,microohm metre,no
+B96,micropascal,no
+B97,microradian,no
+B98,microsecond,no
+B99,microsiemens,no
+BAR,bar [unit of pressure],no
+BB,base box,no
+BFT,board foot,no
+BHP,brake horse power,no
+BIL,billion (EUR),no
+BLD,dry barrel (US),no
+BLL,barrel (US),no
+BP,hundred board foot,no
+BPM,beats per minute,no
+BQL,becquerel,no
+BTU,British thermal unit (international table),no
+BUA,bushel (US),no
+BUI,bushel (UK),no
+C0,call,no
+C10,millifarad,no
+C11,milligal,no
+C12,milligram per metre,no
+C13,milligray,no
+C14,millihenry,no
+C15,millijoule,no
+C16,millimetre per second,no
+C17,millimetre squared per second,no
+C18,millimole,no
+C19,mole per kilogram,no
+C20,millinewton,no
+C21,kibibit,no
+C22,millinewton per metre,no
+C23,milliohm metre,no
+C24,millipascal second,no
+C25,milliradian,no
+C26,millisecond,no
+C27,millisiemens,no
+C28,millisievert,no
+C29,millitesla,no
+C3,microvolt per metre,no
+C30,millivolt per metre,no
+C31,milliwatt,no
+C32,milliwatt per square metre,no
+C33,milliweber,no
+C34,mole,no
+C35,mole per cubic decimetre,no
+C36,mole per cubic metre,no
+C37,kilobit,no
+C38,mole per litre,no
+C39,nanoampere,no
+C40,nanocoulomb,no
+C41,nanofarad,no
+C42,nanofarad per metre,no
+C43,nanohenry,no
+C44,nanohenry per metre,no
+C45,nanometre,no
+C46,nanoohm metre,no
+C47,nanosecond,no
+C48,nanotesla,no
+C49,nanowatt,no
+C50,neper,no
+C51,neper per second,no
+C52,picometre,no
+C53,newton metre second,no
+C54,newton metre squared per kilogram squared,no
+C55,newton per square metre,no
+C56,newton per square millimetre,no
+C57,newton second,no
+C58,newton second per metre,no
+C59,octave,no
+C60,ohm centimetre,no
+C61,ohm metre,no
+C62,one,no
+C63,parsec,no
+C64,pascal per kelvin,no
+C65,pascal second,no
+C66,pascal second per cubic metre,no
+C67,pascal second per metre,no
+C68,petajoule,no
+C69,phon,no
+C7,centipoise,no
+C70,picoampere,no
+C71,picocoulomb,no
+C72,picofarad per metre,no
+C73,picohenry,no
+C74,kilobit per second,no
+C75,picowatt,no
+C76,picowatt per square metre,no
+C78,pound-force,no
+C79,kilovolt ampere hour,no
+C8,millicoulomb per kilogram,no
+C80,rad,no
+C81,radian,no
+C82,radian square metre per mole,no
+C83,radian square metre per kilogram,no
+C84,radian per metre,no
+C85,reciprocal angstrom,no
+C86,reciprocal cubic metre,no
+C87,reciprocal cubic metre per second,no
+C88,reciprocal electron volt per cubic metre,no
+C89,reciprocal henry,no
+C9,coil group,no
+C90,reciprocal joule per cubic metre,no
+C91,reciprocal kelvin or kelvin to the power minus one,no
+C92,reciprocal metre,no
+C93,reciprocal square metre,no
+C94,reciprocal minute,no
+C95,reciprocal mole,no
+C96,reciprocal pascal or pascal to the power minus one,no
+C97,reciprocal second,no
+C99,reciprocal second per metre squared,no
+CCT,carrying capacity in metric ton,no
+CDL,candela,no
+CEL,degree Celsius,no
+CEN,hundred,no
+CG,card,no
+CGM,centigram,no
+CKG,coulomb per kilogram,no
+CLF,hundred leave,no
+CLT,centilitre,no
+CMK,square centimetre,no
+CMQ,cubic centimetre,no
+CMT,centimetre,no
+CNP,hundred pack,no
+CNT,cental (UK),no
+COU,coulomb,no
+CTG,content gram,no
+CTM,metric carat,no
+CTN,content ton (metric),no
+CUR,curie,no
+CWA,hundred pound (cwt) / hundred weight (US),no
+CWI,hundred weight (UK),no
+D03,kilowatt hour per hour,no
+D04,lot [unit of weight],no
+D1,reciprocal second per steradian,no
+D10,siemens per metre,no
+D11,mebibit,no
+D12,siemens square metre per mole,no
+D13,sievert,no
+D15,sone,no
+D16,square centimetre per erg,no
+D17,square centimetre per steradian erg,no
+D18,metre kelvin,no
+D19,square metre kelvin per watt,no
+D2,reciprocal second per steradian metre squared,no
+D20,square metre per joule,no
+D21,square metre per kilogram,no
+D22,square metre per mole,no
+D23,pen gram (protein),no
+D24,square metre per steradian,no
+D25,square metre per steradian joule,no
+D26,square metre per volt second,no
+D27,steradian,no
+D29,terahertz,no
+D30,terajoule,no
+D31,terawatt,no
+D32,terawatt hour,no
+D33,tesla,no
+D34,tex,no
+D35,calorie (thermochemical),yes
+D36,megabit,no
+D37,calorie (thermochemical) per gram kelvin,yes
+D38,calorie (thermochemical) per second centimetre kelvin,yes
+D39,calorie (thermochemical) per second square centimetre kelvin,yes
+D41,tonne per cubic metre,no
+D42,tropical year,no
+D43,unified atomic mass unit,no
+D44,var,no
+D45,volt squared per kelvin squared,no
+D46,volt - ampere,no
+D47,volt per centimetre,no
+D48,volt per kelvin,no
+D49,millivolt per kelvin,no
+D5,kilogram per square centimetre,no
+D50,volt per metre,no
+D51,volt per millimetre,no
+D52,watt per kelvin,no
+D53,watt per metre kelvin,no
+D54,watt per square metre,no
+D55,watt per square metre kelvin,no
+D56,watt per square metre kelvin to the fourth power,no
+D57,watt per steradian,no
+D58,watt per steradian square metre,no
+D59,weber per metre,no
+D6,roentgen per second,no
+D60,weber per millimetre,no
+D61,minute [unit of angle],no
+D62,second [unit of angle],no
+D63,book,no
+D65,round,no
+D68,number of words,no
+D69,inch to the fourth power,no
+D70,calorie (international table),yes
+D71,calorie (international table) per second centimetre kelvin,yes
+D72,calorie (international table) per second square centimetre kelvin,yes
+D73,joule square metre,no
+D74,kilogram per mole,no
+D75,calorie (international table) per gram,yes
+D76,calorie (international table) per gram kelvin,yes
+D77,megacoulomb,no
+D78,megajoule per second,no
+D80,microwatt,no
+D81,microtesla,no
+D82,microvolt,no
+D83,millinewton metre,no
+D85,microwatt per square metre,no
+D86,millicoulomb,no
+D87,millimole per kilogram,no
+D88,millicoulomb per cubic metre,no
+D89,millicoulomb per square metre,no
+D9,dyne per square centimetre,yes
+D91,rem,no
+D93,second per cubic metre,no
+D94,second per cubic metre radian,no
+D95,joule per gram,no
+DAA,decare,no
+DAD,ten day,no
+DAY,day,no
+DB,dry pound,no
+DBM,Decibel-milliwatts,no
+DBW,Decibel watt,no
+DD,degree [unit of angle],no
+DEC,decade,no
+DG,decigram,no
+DJ,decagram,no
+DLT,decilitre,no
+DMA,cubic decametre,no
+DMK,square decimetre,no
+DMO,standard kilolitre,no
+DMQ,cubic decimetre,no
+DMT,decimetre,no
+DN,decinewton metre,no
+DPC,dozen piece,no
+DPR,dozen pair,no
+DPT,displacement tonnage,no
+DRA,dram (US),no
+DRI,dram (UK),no
+DRL,dozen roll,no
+DT,dry ton,no
+DTN,decitonne,no
+DU,dyne,yes
+DWT,pennyweight,no
+DX,dyne per centimetre,yes
+DZN,dozen,no
+DZP,dozen pack,no
+E01,newton per square centimetre,no
+E07,megawatt hour per hour,no
+E08,megawatt per hertz,no
+E09,milliampere hour,no
+E10,degree day,no
+E11,gigacalorie,yes
+E12,mille,no
+E14,kilocalorie (international table),no
+E15,kilocalorie (thermochemical) per hour,no
+E16,million Btu(IT) per hour,no
+E17,cubic foot per second,no
+E18,tonne per hour,no
+E19,ping,no
+E20,megabit per second,no
+E21,shares,no
+E22,TEU,no
+E23,tyre,no
+E25,active unit,no
+E27,dose,no
+E28,air dry ton,no
+E30,strand,no
+E31,square metre per litre,no
+E32,litre per hour,no
+E33,foot per thousand,no
+E34,gigabyte,no
+E35,terabyte,no
+E36,petabyte,no
+E37,pixel,no
+E38,megapixel,no
+E39,dots per inch,no
+E4,gross kilogram,no
+E40,part per hundred thousand,no
+E41,kilogram-force per square millimetre,no
+E42,kilogram-force per square centimetre,no
+E43,joule per square centimetre,no
+E44,kilogram-force metre per square centimetre,no
+E45,milliohm,no
+E46,kilowatt hour per cubic metre,no
+E47,kilowatt hour per kelvin,no
+E48,service unit,no
+E49,working day,no
+E50,accounting unit,no
+E51,job,no
+E52,run foot,no
+E53,test,no
+E54,trip,no
+E55,use,no
+E56,well,no
+E57,zone,no
+E58,exabit per second,no
+E59,exbibyte,no
+E60,pebibyte,no
+E61,tebibyte,no
+E62,gibibyte,no
+E63,mebibyte,no
+E64,kibibyte,no
+E65,exbibit per metre,no
+E66,exbibit per square metre,no
+E67,exbibit per cubic metre,no
+E68,gigabyte per second,no
+E69,gibibit per metre,no
+E70,gibibit per square metre,no
+E71,gibibit per cubic metre,no
+E72,kibibit per metre,no
+E73,kibibit per square metre,no
+E74,kibibit per cubic metre,no
+E75,mebibit per metre,no
+E76,mebibit per square metre,no
+E77,mebibit per cubic metre,no
+E78,petabit,no
+E79,petabit per second,no
+E80,pebibit per metre,no
+E81,pebibit per square metre,no
+E82,pebibit per cubic metre,no
+E83,terabit,no
+E84,terabit per second,no
+E85,tebibit per metre,no
+E86,tebibit per cubic metre,no
+E87,tebibit per square metre,no
+E88,bit per metre,no
+E89,bit per square metre,no
+E90,reciprocal centimetre,no
+E91,reciprocal day,no
+E92,cubic decimetre per hour,no
+E93,kilogram per hour,no
+E94,kilomole per second,no
+E95,mole per second,no
+E96,degree per second,no
+E97,millimetre per degree Celcius metre,no
+E98,degree Celsius per kelvin,no
+E99,hectopascal per bar,no
+EA,each,no
+EB,electronic mail box,no
+EQ,equivalent gallon,no
+F01,bit per cubic metre,no
+F02,kelvin per kelvin,no
+F03,kilopascal per bar,no
+F04,millibar per bar,no
+F05,megapascal per bar,no
+F06,poise per bar,no
+F07,pascal per bar,no
+F08,milliampere per inch,no
+F10,kelvin per hour,no
+F11,kelvin per minute,no
+F12,kelvin per second,no
+F13,slug,no
+F14,gram per kelvin,no
+F15,kilogram per kelvin,no
+F16,milligram per kelvin,no
+F17,pound-force per foot,no
+F18,kilogram square centimetre,no
+F19,kilogram square millimetre,no
+F20,pound inch squared,no
+F21,pound-force inch,no
+F22,pound-force foot per ampere,no
+F23,gram per cubic decimetre,no
+F24,kilogram per kilomol,no
+F25,gram per hertz,no
+F26,gram per day,no
+F27,gram per hour,no
+F28,gram per minute,no
+F29,gram per second,no
+F30,kilogram per day,no
+F31,kilogram per minute,no
+F32,milligram per day,no
+F33,milligram per minute,no
+F34,milligram per second,no
+F35,gram per day kelvin,no
+F36,gram per hour kelvin,no
+F37,gram per minute kelvin,no
+F38,gram per second kelvin,no
+F39,kilogram per day kelvin,no
+F40,kilogram per hour kelvin,no
+F41,kilogram per minute kelvin,no
+F42,kilogram per second kelvin,no
+F43,milligram per day kelvin,no
+F44,milligram per hour kelvin,no
+F45,milligram per minute kelvin,no
+F46,milligram per second kelvin,no
+F47,newton per millimetre,no
+F48,pound-force per inch,no
+F49,rod [unit of distance],no
+F50,micrometre per kelvin,no
+F51,centimetre per kelvin,no
+F52,metre per kelvin,no
+F53,millimetre per kelvin,no
+F54,milliohm per metre,no
+F55,ohm per mile (statute mile),no
+F56,ohm per kilometre,no
+F57,milliampere per pound-force per square inch,no
+F58,reciprocal bar,no
+F59,milliampere per bar,no
+F60,degree Celsius per bar,no
+F61,kelvin per bar,no
+F62,gram per day bar,no
+F63,gram per hour bar,no
+F64,gram per minute bar,no
+F65,gram per second bar,no
+F66,kilogram per day bar,no
+F67,kilogram per hour bar,no
+F68,kilogram per minute bar,no
+F69,kilogram per second bar,no
+F70,milligram per day bar,no
+F71,milligram per hour bar,no
+F72,milligram per minute bar,no
+F73,milligram per second bar,no
+F74,gram per bar,no
+F75,milligram per bar,no
+F76,milliampere per millimetre,no
+F77,pascal second per kelvin,no
+F78,inch of water,no
+F79,inch of mercury,no
+F80,water horse power,no
+F81,bar per kelvin,no
+F82,hectopascal per kelvin,no
+F83,kilopascal per kelvin,no
+F84,millibar per kelvin,no
+F85,megapascal per kelvin,no
+F86,poise per kelvin,no
+F87,volt per litre minute,no
+F88,newton centimetre,no
+F89,newton metre per degree,no
+F90,newton metre per ampere,no
+F91,bar litre per second,no
+F92,bar cubic metre per second,no
+F93,hectopascal litre per second,no
+F94,hectopascal cubic metre per second,no
+F95,millibar litre per second,no
+F96,millibar cubic metre per second,no
+F97,megapascal litre per second,no
+F98,megapascal cubic metre per second,no
+F99,pascal litre per second,no
+FAH,degree Fahrenheit,no
+FAR,farad,no
+FBM,fibre metre,no
+FC,thousand cubic foot,no
+FF,hundred cubic metre,no
+FH,micromole,no
+FIT,failures in time,no
+FL,flake ton,no
+FNU,Formazin nephelometric unit,no
+FOT,foot,no
+FP,pound per square foot,no
+FR,foot per minute,no
+FS,foot per second,no
+FTK,square foot,no
+FTQ,cubic foot,no
+G01,pascal cubic metre per second,no
+G04,centimetre per bar,no
+G05,metre per bar,no
+G06,millimetre per bar,no
+G08,square inch per second,no
+G09,square metre per second kelvin,no
+G10,stokes per kelvin,no
+G11,gram per cubic centimetre bar,no
+G12,gram per cubic decimetre bar,no
+G13,gram per litre bar,no
+G14,gram per cubic metre bar,no
+G15,gram per millilitre bar,no
+G16,kilogram per cubic centimetre bar,no
+G17,kilogram per litre bar,no
+G18,kilogram per cubic metre bar,no
+G19,newton metre per kilogram,no
+G2,US gallon per minute,no
+G20,pound-force foot per pound,no
+G21,cup [unit of volume],no
+G23,peck,no
+G24,tablespoon (US),no
+G25,teaspoon (US),no
+G26,stere,no
+G27,cubic centimetre per kelvin,no
+G28,litre per kelvin,no
+G29,cubic metre per kelvin,no
+G3,Imperial gallon per minute,no
+G30,millilitre per kelvin,no
+G31,kilogram per cubic centimetre,no
+G32,ounce (avoirdupois) per cubic yard,no
+G33,gram per cubic centimetre kelvin,no
+G34,gram per cubic decimetre kelvin,no
+G35,gram per litre kelvin,no
+G36,gram per cubic metre kelvin,no
+G37,gram per millilitre kelvin,no
+G38,kilogram per cubic centimetre kelvin,no
+G39,kilogram per litre kelvin,no
+G40,kilogram per cubic metre kelvin,no
+G41,square metre per second bar,no
+G42,microsiemens per centimetre,no
+G43,microsiemens per metre,no
+G44,nanosiemens per centimetre,no
+G45,nanosiemens per metre,no
+G46,stokes per bar,no
+G47,cubic centimetre per day,no
+G48,cubic centimetre per hour,no
+G49,cubic centimetre per minute,no
+G50,gallon (US) per hour,no
+G51,litre per second,no
+G52,cubic metre per day,no
+G53,cubic metre per minute,no
+G54,millilitre per day,no
+G55,millilitre per hour,no
+G56,cubic inch per hour,no
+G57,cubic inch per minute,no
+G58,cubic inch per second,no
+G59,milliampere per litre minute,no
+G60,volt per bar,no
+G61,cubic centimetre per day kelvin,no
+G62,cubic centimetre per hour kelvin,no
+G63,cubic centimetre per minute kelvin,no
+G64,cubic centimetre per second kelvin,no
+G65,litre per day kelvin,no
+G66,litre per hour kelvin,no
+G67,litre per minute kelvin,no
+G68,litre per second kelvin,no
+G69,cubic metre per day kelvin,no
+G70,cubic metre per hour kelvin,no
+G71,cubic metre per minute kelvin,no
+G72,cubic metre per second kelvin,no
+G73,millilitre per day kelvin,no
+G74,millilitre per hour kelvin,no
+G75,millilitre per minute kelvin,no
+G76,millilitre per second kelvin,no
+G77,millimetre to the fourth power,no
+G78,cubic centimetre per day bar,no
+G79,cubic centimetre per hour bar,no
+G80,cubic centimetre per minute bar,no
+G81,cubic centimetre per second bar,no
+G82,litre per day bar,no
+G83,litre per hour bar,no
+G84,litre per minute bar,no
+G85,litre per second bar,no
+G86,cubic metre per day bar,no
+G87,cubic metre per hour bar,no
+G88,cubic metre per minute bar,no
+G89,cubic metre per second bar,no
+G90,millilitre per day bar,no
+G91,millilitre per hour bar,no
+G92,millilitre per minute bar,no
+G93,millilitre per second bar,no
+G94,cubic centimetre per bar,no
+G95,litre per bar,no
+G96,cubic metre per bar,no
+G97,millilitre per bar,no
+G98,microhenry per kiloohm,no
+G99,microhenry per ohm,no
+GB,gallon (US) per day,no
+GBQ,gigabecquerel,no
+GDW,"gram, dry weight",no
+GE,pound per gallon (US),no
+GF,gram per metre (gram per 100 centimetres),no
+GFI,gram of fissile isotope,no
+GGR,great gross,no
+GIA,gill (US),no
+GIC,"gram, including container",no
+GII,gill (UK),no
+GIP,"gram, including inner packaging",no
+GJ,gram per millilitre,no
+GL,gram per litre,no
+GLD,dry gallon (US),no
+GLI,gallon (UK),no
+GLL,gallon (US),no
+GM,gram per square metre,no
+GO,milligram per square metre,no
+GP,milligram per cubic metre,no
+GQ,microgram per cubic metre,no
+GRM,gram,no
+GRN,grain,no
+GRO,gross,no
+GRT,gross register ton,yes
+GT,gross ton,yes
+GV,gigajoule,no
+GWH,gigawatt hour,no
+H03,henry per kiloohm,no
+H04,henry per ohm,no
+H05,millihenry per kiloohm,no
+H06,millihenry per ohm,no
+H07,pascal second per bar,no
+H08,microbecquerel,no
+H09,reciprocal year,no
+H10,reciprocal hour,no
+H11,reciprocal month,no
+H12,degree Celsius per hour,no
+H13,degree Celsius per minute,no
+H14,degree Celsius per second,no
+H15,square centimetre per gram,no
+H16,square decametre,no
+H18,square hectometre,no
+H19,cubic hectometre,no
+H20,cubic kilometre,no
+H21,blank,no
+H22,volt square inch per pound-force,no
+H23,volt per inch,no
+H24,volt per microsecond,no
+H25,percent per kelvin,no
+H26,ohm per metre,no
+H27,degree per metre,no
+H28,microfarad per kilometre,no
+H29,microgram per litre,no
+H30,square micrometre (square micron),no
+H31,ampere per kilogram,no
+H32,ampere squared second,no
+H33,farad per kilometre,no
+H34,hertz metre,no
+H35,kelvin metre per watt,no
+H36,megaohm per kilometre,no
+H37,megaohm per metre,no
+H38,megaampere,no
+H39,megahertz kilometre,no
+H40,newton per ampere,no
+H41,"newton metre watt to the power minus 0,5",no
+H42,pascal per metre,no
+H43,siemens per centimetre,no
+H44,teraohm,no
+H45,volt second per metre,no
+H46,volt per second,no
+H47,watt per cubic metre,no
+H48,attofarad,no
+H49,centimetre per hour,no
+H50,reciprocal cubic centimetre,no
+H51,decibel per kilometre,no
+H52,decibel per metre,no
+H53,kilogram per bar,no
+H54,kilogram per cubic decimetre kelvin,no
+H55,kilogram per cubic decimetre bar,no
+H56,kilogram per square metre second,no
+H57,inch per two pi radiant,no
+H58,metre per volt second,no
+H59,square metre per newton,no
+H60,cubic metre per cubic metre,no
+H61,millisiemens per centimetre,no
+H62,millivolt per minute,no
+H63,milligram per square centimetre,no
+H64,milligram per gram,no
+H65,millilitre per cubic metre,no
+H66,millimetre per year,no
+H67,millimetre per hour,no
+H68,millimole per gram,no
+H69,picopascal per kilometre,no
+H70,picosecond,no
+H71,percent per month,no
+H72,percent per hectobar,no
+H73,percent per decakelvin,no
+H74,watt per metre,no
+H75,decapascal,no
+H76,gram per millimetre,no
+H77,module width,no
+H78,conventional centimetre of water,yes
+H79,French gauge,no
+H80,rack unit,no
+H81,millimetre per minute,no
+H82,big point,no
+H83,litre per kilogram,no
+H84,gram millimetre,no
+H85,reciprocal week,no
+H87,piece,no
+H88,megaohm kilometre,no
+H89,percent per ohm,no
+H90,percent per degree,no
+H91,percent per ten thousand,no
+H92,percent per one hundred thousand,no
+H93,percent per hundred,no
+H94,percent per thousand,no
+H95,percent per volt,no
+H96,percent per bar,no
+H98,percent per inch,no
+H99,percent per metre,no
+HA,hank,no
+HAD,Piece Day,no
+HAR,hectare,yes
+HBA,hectobar,no
+HBX,hundred boxes,no
+HC,hundred count,no
+HDW,"hundred kilogram, dry weight",no
+HEA,head,no
+HGM,hectogram,no
+HH,hundred cubic foot,no
+HIU,hundred international unit,no
+HJ,metric horse power,yes
+HKM,"hundred kilogram, net mass",no
+HLT,hectolitre,no
+HM,mile per hour (statute mile),no
+HMO,Piece Month,no
+HMQ,million cubic metre,no
+HMT,hectometre,no
+HN,conventional millimetre of mercury,yes
+HP,conventional millimetre of water,yes
+HPA,hectolitre of pure alcohol,no
+HTZ,hertz,no
+HUR,hour,no
+HWE,Piece Week,no
+IA,inch pound (pound inch),no
+IE,person,no
+INH,inch,no
+INK,square inch,no
+INQ,cubic inch,no
+ISD,international sugar degree,no
+IU,inch per second,no
+IUG,international unit per gram,no
+IV,inch per second squared,no
+J10,percent per millimetre,no
+J12,per mille per psi,no
+J13,degree API,no
+J14,degree Baume (origin scale),no
+J15,degree Baume (US heavy),no
+J16,degree Baume (US light),no
+J17,degree Balling,no
+J18,degree Brix,no
+J19,degree Fahrenheit hour square foot per British thermal unit (thermochemical),no
+J2,joule per kilogram,no
+J20,degree Fahrenheit per kelvin,no
+J21,degree Fahrenheit per bar,no
+J22,degree Fahrenheit hour square foot per British thermal unit (international table),no
+J23,degree Fahrenheit per hour,no
+J24,degree Fahrenheit per minute,no
+J25,degree Fahrenheit per second,no
+J26,reciprocal degree Fahrenheit,no
+J27,degree Oechsle,no
+J28,degree Rankine per hour,no
+J29,degree Rankine per minute,no
+J30,degree Rankine per second,no
+J31,degree Twaddell,no
+J32,micropoise,no
+J33,microgram per kilogram,no
+J34,microgram per cubic metre kelvin,no
+J35,microgram per cubic metre bar,no
+J36,microlitre per litre,no
+J38,baud,no
+J39,British thermal unit (mean),no
+J40,British thermal unit (international table) foot per hour square foot degree Fahrenheit,no
+J41,British thermal unit (international table) inch per hour square foot degree Fahrenheit,no
+J42,British thermal unit (international table) inch per second square foot degree Fahrenheit,no
+J43,British thermal unit (international table) per pound degree Fahrenheit,no
+J44,British thermal unit (international table) per minute,no
+J45,British thermal unit (international table) per second,no
+J46,British thermal unit (thermochemical) foot per hour square foot degree Fahrenheit,no
+J47,British thermal unit (thermochemical) per hour,no
+J48,British thermal unit (thermochemical) inch per hour square foot degree Fahrenheit,no
+J49,British thermal unit (thermochemical) inch per second square foot degree Fahrenheit,no
+J50,British thermal unit (thermochemical) per pound degree Fahrenheit,no
+J51,British thermal unit (thermochemical) per minute,no
+J52,British thermal unit (thermochemical) per second,no
+J53,coulomb square metre per kilogram,no
+J54,megabaud,no
+J55,watt second,no
+J56,bar per bar,no
+J57,barrel (UK petroleum),no
+J58,barrel (UK petroleum) per minute,no
+J59,barrel (UK petroleum) per day,no
+J60,barrel (UK petroleum) per hour,no
+J61,barrel (UK petroleum) per second,no
+J62,barrel (US petroleum) per hour,no
+J63,barrel (US petroleum) per second,no
+J64,bushel (UK) per day,no
+J65,bushel (UK) per hour,no
+J66,bushel (UK) per minute,no
+J67,bushel (UK) per second,no
+J68,bushel (US dry) per day,no
+J69,bushel (US dry) per hour,no
+J70,bushel (US dry) per minute,no
+J71,bushel (US dry) per second,no
+J72,centinewton metre,no
+J73,centipoise per kelvin,no
+J74,centipoise per bar,no
+J75,calorie (mean),no
+J76,calorie (international table) per gram degree Celsius,no
+J78,calorie (thermochemical) per centimetre second degree Celsius,no
+J79,calorie (thermochemical) per gram degree Celsius,no
+J81,calorie (thermochemical) per minute,no
+J82,calorie (thermochemical) per second,no
+J83,clo,no
+J84,centimetre per second kelvin,no
+J85,centimetre per second bar,no
+J87,cubic centimetre per cubic metre,no
+J89,centimetre of mercury,yes
+J90,cubic decimetre per day,no
+J91,cubic decimetre per cubic metre,no
+J92,cubic decimetre per minute,no
+J93,cubic decimetre per second,no
+J94,dyne centimetre,yes
+J95,ounce (UK fluid) per day,no
+J96,ounce (UK fluid) per hour,no
+J97,ounce (UK fluid) per minute,no
+J98,ounce (UK fluid) per second,no
+J99,ounce (US fluid) per day,no
+JE,joule per kelvin,no
+JK,megajoule per kilogram,no
+JM,megajoule per cubic metre,no
+JNT,pipeline joint,no
+JOU,joule,no
+JPS,hundred metre,no
+JWL,number of jewels,no
+K1,kilowatt demand,no
+K10,ounce (US fluid) per hour,no
+K11,ounce (US fluid) per minute,no
+K12,ounce (US fluid) per second,no
+K13,foot per degree Fahrenheit,no
+K14,foot per hour,no
+K15,foot pound-force per hour,no
+K16,foot pound-force per minute,no
+K17,foot per psi,no
+K18,foot per second degree Fahrenheit,no
+K19,foot per second psi,no
+K2,kilovolt ampere reactive demand,no
+K20,reciprocal cubic foot,no
+K21,cubic foot per degree Fahrenheit,no
+K22,cubic foot per day,no
+K23,cubic foot per psi,no
+K24,foot of water,yes
+K25,foot of mercury,yes
+K26,gallon (UK) per day,no
+K27,gallon (UK) per hour,no
+K28,gallon (UK) per second,no
+K3,kilovolt ampere reactive hour,no
+K30,gallon (US liquid) per second,no
+K31,gram-force per square centimetre,no
+K32,gill (UK) per day,no
+K33,gill (UK) per hour,no
+K34,gill (UK) per minute,no
+K35,gill (UK) per second,no
+K36,gill (US) per day,no
+K37,gill (US) per hour,no
+K38,gill (US) per minute,no
+K39,gill (US) per second,no
+K40,standard acceleration of free fall,no
+K41,grain per gallon (US),no
+K42,horsepower (boiler),no
+K43,horsepower (electric),no
+K45,inch per degree Fahrenheit,no
+K46,inch per psi,no
+K47,inch per second degree Fahrenheit,no
+K48,inch per second psi,no
+K49,reciprocal cubic inch,no
+K5,kilovolt ampere (reactive),yes
+K50,kilobaud,no
+K51,kilocalorie (mean),no
+K52,kilocalorie (international table) per hour metre degree Celsius,no
+K53,kilocalorie (thermochemical),no
+K54,kilocalorie (thermochemical) per minute,no
+K55,kilocalorie (thermochemical) per second,no
+K58,kilomole per hour,no
+K59,kilomole per cubic metre kelvin,no
+K6,kilolitre,no
+K60,kilomole per cubic metre bar,no
+K61,kilomole per minute,no
+K62,litre per litre,no
+K63,reciprocal litre,no
+K64,pound (avoirdupois) per degree Fahrenheit,no
+K65,pound (avoirdupois) square foot,no
+K66,pound (avoirdupois) per day,no
+K67,pound per foot hour,no
+K68,pound per foot second,no
+K69,pound (avoirdupois) per cubic foot degree Fahrenheit,no
+K70,pound (avoirdupois) per cubic foot psi,no
+K71,pound (avoirdupois) per gallon (UK),no
+K73,pound (avoirdupois) per hour degree Fahrenheit,no
+K74,pound (avoirdupois) per hour psi,no
+K75,pound (avoirdupois) per cubic inch degree Fahrenheit,no
+K76,pound (avoirdupois) per cubic inch psi,no
+K77,pound (avoirdupois) per psi,no
+K78,pound (avoirdupois) per minute,no
+K79,pound (avoirdupois) per minute degree Fahrenheit,no
+K80,pound (avoirdupois) per minute psi,no
+K81,pound (avoirdupois) per second,no
+K82,pound (avoirdupois) per second degree Fahrenheit,no
+K83,pound (avoirdupois) per second psi,no
+K84,pound per cubic yard,no
+K85,pound-force per square foot,no
+K86,pound-force per square inch degree Fahrenheit,no
+K87,psi cubic inch per second,no
+K88,psi litre per second,no
+K89,psi cubic metre per second,no
+K90,psi cubic yard per second,no
+K91,pound-force second per square foot,no
+K92,pound-force second per square inch,no
+K93,reciprocal psi,no
+K94,quart (UK liquid) per day,no
+K95,quart (UK liquid) per hour,no
+K96,quart (UK liquid) per minute,no
+K97,quart (UK liquid) per second,no
+K98,quart (US liquid) per day,no
+K99,quart (US liquid) per hour,no
+KA,cake,no
+KAT,katal,no
+KB,kilocharacter,no
+KBA,kilobar,no
+KCC,kilogram of choline chloride,no
+KDW,kilogram drained net weight,no
+KEL,kelvin,no
+KGM,kilogram,no
+KGS,kilogram per second,no
+KHY,kilogram of hydrogen peroxide,no
+KHZ,kilohertz,no
+KI,kilogram per millimetre width,no
+KIC,"kilogram, including container",no
+KIP,"kilogram, including inner packaging",no
+KJ,kilosegment,no
+KJO,kilojoule,no
+KL,kilogram per metre,no
+KLK,lactic dry material percentage,no
+KLX,kilolux,no
+KMA,kilogram of methylamine,no
+KMH,kilometre per hour,no
+KMK,square kilometre,no
+KMQ,kilogram per cubic metre,no
+KMT,kilometre,no
+KNI,kilogram of nitrogen,no
+KNM,kilonewton per square metre,no
+KNS,kilogram named substance,no
+KNT,knot,no
+KO,milliequivalence caustic potash per gram of product,no
+KPA,kilopascal,no
+KPH,kilogram of potassium hydroxide (caustic potash),no
+KPO,kilogram of potassium oxide,no
+KPP,kilogram of phosphorus pentoxide (phosphoric anhydride),no
+KR,kiloroentgen,no
+KSD,kilogram of substance 90 % dry,no
+KSH,kilogram of sodium hydroxide (caustic soda),no
+KT,kit,no
+KTN,kilotonne,no
+KUR,kilogram of uranium,no
+KVA,kilovolt - ampere,no
+KVR,kilovar,no
+KVT,kilovolt,no
+KW,kilogram per millimetre,no
+KWH,kilowatt hour,no
+KWN,Kilowatt hour per normalized cubic metre,no
+KWO,kilogram of tungsten trioxide,no
+KWS,Kilowatt hour per standard cubic metre,no
+KWT,kilowatt,no
+KWY,kilowatt year,no
+KX,millilitre per kilogram,no
+L10,quart (US liquid) per minute,no
+L11,quart (US liquid) per second,no
+L12,metre per second kelvin,no
+L13,metre per second bar,no
+L14,square metre hour degree Celsius per kilocalorie (international table),no
+L15,millipascal second per kelvin,no
+L16,millipascal second per bar,no
+L17,milligram per cubic metre kelvin,no
+L18,milligram per cubic metre bar,no
+L19,millilitre per litre,no
+L2,litre per minute,no
+L20,reciprocal cubic millimetre,no
+L21,cubic millimetre per cubic metre,no
+L23,mole per hour,no
+L24,mole per kilogram kelvin,no
+L25,mole per kilogram bar,no
+L26,mole per litre kelvin,no
+L27,mole per litre bar,no
+L28,mole per cubic metre kelvin,no
+L29,mole per cubic metre bar,no
+L30,mole per minute,no
+L31,milliroentgen aequivalent men,no
+L32,nanogram per kilogram,no
+L33,ounce (avoirdupois) per day,no
+L34,ounce (avoirdupois) per hour,no
+L35,ounce (avoirdupois) per minute,no
+L36,ounce (avoirdupois) per second,no
+L37,ounce (avoirdupois) per gallon (UK),no
+L38,ounce (avoirdupois) per gallon (US),no
+L39,ounce (avoirdupois) per cubic inch,no
+L40,ounce (avoirdupois)-force,no
+L41,ounce (avoirdupois)-force inch,no
+L42,picosiemens per metre,no
+L43,peck (UK),no
+L44,peck (UK) per day,no
+L45,peck (UK) per hour,no
+L46,peck (UK) per minute,no
+L47,peck (UK) per second,no
+L48,peck (US dry) per day,no
+L49,peck (US dry) per hour,no
+L50,peck (US dry) per minute,no
+L51,peck (US dry) per second,no
+L52,psi per psi,no
+L53,pint (UK) per day,no
+L54,pint (UK) per hour,no
+L55,pint (UK) per minute,no
+L56,pint (UK) per second,no
+L57,pint (US liquid) per day,no
+L58,pint (US liquid) per hour,no
+L59,pint (US liquid) per minute,no
+L60,pint (US liquid) per second,no
+L63,slug per day,no
+L64,slug per foot second,no
+L65,slug per cubic foot,no
+L66,slug per hour,no
+L67,slug per minute,no
+L68,slug per second,no
+L69,tonne per kelvin,no
+L70,tonne per bar,no
+L71,tonne per day,no
+L72,tonne per day kelvin,no
+L73,tonne per day bar,no
+L74,tonne per hour kelvin,no
+L75,tonne per hour bar,no
+L76,tonne per cubic metre kelvin,no
+L77,tonne per cubic metre bar,no
+L78,tonne per minute,no
+L79,tonne per minute kelvin,no
+L80,tonne per minute bar,no
+L81,tonne per second,no
+L82,tonne per second kelvin,no
+L83,tonne per second bar,no
+L84,ton (UK shipping),no
+L85,ton long per day,no
+L86,ton (US shipping),no
+L87,ton short per degree Fahrenheit,no
+L88,ton short per day,no
+L89,ton short per hour degree Fahrenheit,no
+L90,ton short per hour psi,no
+L91,ton short per psi,no
+L92,ton (UK long) per cubic yard,no
+L93,ton (US short) per cubic yard,no
+L94,ton-force (US short),no
+L95,common year,no
+L96,sidereal year,no
+L98,yard per degree Fahrenheit,no
+L99,yard per psi,no
+LA,pound per cubic inch,no
+LAC,lactose excess percentage,no
+LBR,pound,no
+LBT,troy pound (US),no
+LD,litre per day,no
+LEF,leaf,no
+LF,linear foot,no
+LH,labour hour,no
+LK,link,no
+LM,linear metre,no
+LN,length,no
+LO,lot [unit of procurement],no
+LP,liquid pound,no
+LPA,litre of pure alcohol,no
+LR,layer,no
+LS,lump sum,no
+LTN,ton (UK) or long ton (US),no
+LTR,litre,no
+LUB,"metric ton, lubricating oil",no
+LUM,lumen,no
+LUX,lux,no
+LY,linear yard,no
+M1,milligram per litre,no
+M10,reciprocal cubic yard,no
+M11,cubic yard per degree Fahrenheit,no
+M12,cubic yard per day,no
+M13,cubic yard per hour,no
+M14,cubic yard per psi,no
+M15,cubic yard per minute,no
+M16,cubic yard per second,no
+M17,kilohertz metre,no
+M18,gigahertz metre,no
+M19,Beaufort,no
+M20,reciprocal megakelvin or megakelvin to the power minus one,no
+M21,reciprocal kilovolt - ampere reciprocal hour,no
+M22,millilitre per square centimetre minute,no
+M23,newton per centimetre,no
+M24,ohm kilometre,no
+M25,percent per degree Celsius,no
+M26,gigaohm per metre,no
+M27,megahertz metre,no
+M29,kilogram per kilogram,no
+M30,reciprocal volt - ampere reciprocal second,no
+M31,kilogram per kilometre,no
+M32,pascal second per litre,no
+M33,millimole per litre,no
+M34,newton metre per square metre,no
+M35,millivolt - ampere,no
+M36,30-day month,no
+M37,actual/360,no
+M38,kilometre per second squared,no
+M39,centimetre per second squared,no
+M4,monetary value,no
+M40,yard per second squared,no
+M41,millimetre per second squared,no
+M42,mile (statute mile) per second squared,no
+M43,mil,no
+M44,revolution,no
+M45,degree [unit of angle] per second squared,no
+M46,revolution per minute,no
+M47,circular mil,no
+M48,square mile (based on U.S. survey foot),no
+M49,chain (based on U.S. survey foot),no
+M5,microcurie,no
+M50,furlong,no
+M51,foot (U.S. survey),no
+M52,mile (based on U.S. survey foot),no
+M53,metre per pascal,no
+M55,metre per radiant,no
+M56,shake,no
+M57,mile per minute,no
+M58,mile per second,no
+M59,metre per second pascal,no
+M60,metre per hour,no
+M61,inch per year,no
+M62,kilometre per second,no
+M63,inch per minute,no
+M64,yard per second,no
+M65,yard per minute,no
+M66,yard per hour,no
+M67,acre-foot (based on U.S. survey foot),no
+M68,cord (128 ft3),no
+M69,cubic mile (UK statute),no
+M7,micro-inch,no
+M70,"ton, register",no
+M71,cubic metre per pascal,no
+M72,bel,no
+M73,kilogram per cubic metre pascal,no
+M74,kilogram per pascal,no
+M75,kilopound-force,no
+M76,poundal,no
+M77,kilogram metre per second squared,no
+M78,pond,no
+M79,square foot per hour,no
+M80,stokes per pascal,no
+M81,square centimetre per second,no
+M82,square metre per second pascal,no
+M83,denier,no
+M84,pound per yard,no
+M85,"ton, assay",no
+M86,pfund,no
+M87,kilogram per second pascal,no
+M88,tonne per month,no
+M89,tonne per year,no
+M9,million Btu per 1000 cubic foot,no
+M90,kilopound per hour,no
+M91,pound per pound,no
+M92,pound-force foot,no
+M93,newton metre per radian,no
+M94,kilogram metre,no
+M95,poundal foot,no
+M96,poundal inch,no
+M97,dyne metre,no
+M98,kilogram centimetre per second,no
+M99,gram centimetre per second,no
+MAH,megavolt ampere reactive hour,no
+MAL,megalitre,no
+MAM,megametre,no
+MAR,megavar,no
+MAW,megawatt,no
+MBE,thousand standard brick equivalent,no
+MBF,thousand board foot,no
+MBR,millibar,no
+MC,microgram,no
+MCU,millicurie,no
+MD,air dry metric ton,no
+MGM,milligram,no
+MHZ,megahertz,no
+MIK,square mile (statute mile),no
+MIL,thousand,no
+MIN,minute [unit of time],no
+MIO,million,no
+MIU,million international unit,no
+MKD,Square Metre Day,no
+MKM,Square Metre Month,no
+MKW,Square Metre Week,no
+MLD,milliard,no
+MLT,millilitre,no
+MMK,square millimetre,no
+MMQ,cubic millimetre,no
+MMT,millimetre,no
+MND,"kilogram, dry weight",no
+MNJ,Mega Joule per Normalised cubic Metre,no
+MON,month,no
+MPA,megapascal,no
+MQD,Cubic Metre Day,no
+MQH,cubic metre per hour,no
+MQM,Cubic Metre Month,no
+MQS,cubic metre per second,no
+MQW,Cubic Metre Week,no
+MRD,Metre Day,no
+MRM,Metre Month,no
+MRW,Metre Week,no
+MSK,metre per second squared,no
+MTK,square metre,no
+MTQ,cubic metre,no
+MTR,metre,no
+MTS,metre per second,no
+MTZ,millihertz,no
+MVA,megavolt - ampere,no
+MWH,megawatt hour (1000 kW.h),no
+N1,pen calorie,no
+N10,pound foot per second,no
+N11,pound inch per second,no
+N12,Pferdestaerke,no
+N13,centimetre of mercury (0 ºC),no
+N14,centimetre of water (4 ºC),no
+N15,foot of water (39.2 ºF),no
+N16,inch of mercury (32 ºF),no
+N17,inch of mercury (60 ºF),no
+N18,inch of water (39.2 ºF),no
+N19,inch of water (60 ºF),no
+N20,kip per square inch,no
+N21,poundal per square foot,no
+N22,ounce (avoirdupois) per square inch,no
+N23,conventional metre of water,no
+N24,gram per square millimetre,no
+N25,pound per square yard,no
+N26,poundal per square inch,no
+N27,foot to the fourth power,no
+N28,cubic decimetre per kilogram,no
+N29,cubic foot per pound,no
+N3,print point,no
+N30,cubic inch per pound,no
+N31,kilonewton per metre,no
+N32,poundal per inch,no
+N33,pound-force per yard,no
+N34,poundal second per square foot,no
+N35,poise per pascal,no
+N36,newton second per square metre,no
+N37,kilogram per metre second,no
+N38,kilogram per metre minute,no
+N39,kilogram per metre day,no
+N40,kilogram per metre hour,no
+N41,gram per centimetre second,no
+N42,poundal second per square inch,no
+N43,pound per foot minute,no
+N44,pound per foot day,no
+N45,cubic metre per second pascal,no
+N46,foot poundal,no
+N47,inch poundal,no
+N48,watt per square centimetre,no
+N49,watt per square inch,no
+N50,British thermal unit (international table) per square foot hour,no
+N51,British thermal unit (thermochemical) per square foot hour,no
+N52,British thermal unit (thermochemical) per square foot minute,no
+N53,British thermal unit (international table) per square foot second,no
+N54,British thermal unit (thermochemical) per square foot second,no
+N55,British thermal unit (international table) per square inch second,no
+N56,calorie (thermochemical) per square centimetre minute,no
+N57,calorie (thermochemical) per square centimetre second,no
+N58,British thermal unit (international table) per cubic foot,no
+N59,British thermal unit (thermochemical) per cubic foot,no
+N60,British thermal unit (international table) per degree Fahrenheit,no
+N61,British thermal unit (thermochemical) per degree Fahrenheit,no
+N62,British thermal unit (international table) per degree Rankine,no
+N63,British thermal unit (thermochemical) per degree Rankine,no
+N64,British thermal unit (thermochemical) per pound degree Rankine,no
+N65,kilocalorie (international table) per gram kelvin,no
+N66,British thermal unit (39 ºF),no
+N67,British thermal unit (59 ºF),no
+N68,British thermal unit (60 ºF),no
+N69,calorie (20 ºC),no
+N70,quad (1015 BtuIT),no
+N71,therm (EC),no
+N72,therm (U.S.),no
+N73,British thermal unit (thermochemical) per pound,no
+N74,British thermal unit (international table) per hour square foot degree Fahrenheit,no
+N75,British thermal unit (thermochemical) per hour square foot degree Fahrenheit,no
+N76,British thermal unit (international table) per second square foot degree Fahrenheit,no
+N77,British thermal unit (thermochemical) per second square foot degree Fahrenheit,no
+N78,kilowatt per square metre kelvin,no
+N79,kelvin per pascal,no
+N80,watt per metre degree Celsius,no
+N81,kilowatt per metre kelvin,no
+N82,kilowatt per metre degree Celsius,no
+N83,metre per degree Celcius metre,no
+N84,degree Fahrenheit hour per British thermal unit (international table),no
+N85,degree Fahrenheit hour per British thermal unit (thermochemical),no
+N86,degree Fahrenheit second per British thermal unit (international table),no
+N87,degree Fahrenheit second per British thermal unit (thermochemical),no
+N88,degree Fahrenheit hour square foot per British thermal unit (international table) inch,no
+N89,degree Fahrenheit hour square foot per British thermal unit (thermochemical) inch,no
+N90,kilofarad,no
+N91,reciprocal joule,no
+N92,picosiemens,no
+N93,ampere per pascal,no
+N94,franklin,no
+N95,ampere minute,no
+N96,biot,no
+N97,gilbert,no
+N98,volt per pascal,no
+N99,picovolt,no
+NA,milligram per kilogram,no
+NAR,number of articles,no
+NCL,number of cells,no
+NEW,newton,no
+NF,message,no
+NIL,nil,no
+NIU,number of international units,no
+NL,load,no
+NM3,Normalised cubic metre,no
+NMI,nautical mile,no
+NMP,number of packs,no
+NPR,number of pairs,yes
+NPT,number of parts,no
+NQ,mho,yes
+NR,micromho,yes
+NT,net ton,no
+NTT,net register ton,yes
+NTU,Nephelometric turbidity unit,no
+NU,newton metre,no
+NX,part per thousand,no
+OA,panel,no
+ODE,ozone depletion equivalent,no
+ODG,ODS Grams,no
+ODK,ODS Kilograms,no
+ODM,ODS Milligrams,no
+OHM,ohm,no
+ON,ounce per square yard,no
+ONZ,ounce (avoirdupois),no
+OPM,oscillations per minute,no
+OT,overtime hour,no
+OZ,ounce av,yes
+OZA,fluid ounce (US),no
+OZI,fluid ounce (UK),no
+P1,percent,no
+P10,coulomb per metre,no
+P11,kiloweber,no
+P12,gamma,no
+P13,kilotesla,no
+P14,joule per second,no
+P15,joule per minute,no
+P16,joule per hour,no
+P17,joule per day,no
+P18,kilojoule per second,no
+P19,kilojoule per minute,no
+P2,pound per foot,no
+P20,kilojoule per hour,no
+P21,kilojoule per day,no
+P22,nanoohm,no
+P23,ohm circular-mil per foot,no
+P24,kilohenry,no
+P25,lumen per square foot,no
+P26,phot,no
+P27,footcandle,no
+P28,candela per square inch,no
+P29,footlambert,no
+P30,lambert,no
+P31,stilb,no
+P32,candela per square foot,no
+P33,kilocandela,no
+P34,millicandela,no
+P35,Hefner-Kerze,no
+P36,international candle,no
+P37,British thermal unit (international table) per square foot,no
+P38,British thermal unit (thermochemical) per square foot,no
+P39,calorie (thermochemical) per square centimetre,no
+P40,langley,no
+P41,decade (logarithmic),no
+P42,pascal squared second,no
+P43,bel per metre,no
+P44,pound mole,no
+P45,pound mole per second,no
+P46,pound mole per minute,no
+P47,kilomole per kilogram,no
+P48,pound mole per pound,no
+P49,newton square metre per ampere,no
+P5,five pack,no
+P50,weber metre,no
+P51,mol per kilogram pascal,no
+P52,mol per cubic metre pascal,no
+P53,unit pole,no
+P54,milligray per second,no
+P55,microgray per second,no
+P56,nanogray per second,no
+P57,gray per minute,no
+P58,milligray per minute,no
+P59,microgray per minute,no
+P60,nanogray per minute,no
+P61,gray per hour,no
+P62,milligray per hour,no
+P63,microgray per hour,no
+P64,nanogray per hour,no
+P65,sievert per second,no
+P66,millisievert per second,no
+P67,microsievert per second,no
+P68,nanosievert per second,no
+P69,rem per second,no
+P70,sievert per hour,no
+P71,millisievert per hour,no
+P72,microsievert per hour,no
+P73,nanosievert per hour,no
+P74,sievert per minute,no
+P75,millisievert per minute,no
+P76,microsievert per minute,no
+P77,nanosievert per minute,no
+P78,reciprocal square inch,no
+P79,pascal square metre per kilogram,no
+P80,millipascal per metre,no
+P81,kilopascal per metre,no
+P82,hectopascal per metre,no
+P83,standard atmosphere per metre,no
+P84,technical atmosphere per metre,no
+P85,torr per metre,no
+P86,psi per inch,no
+P87,cubic metre per second square metre,no
+P88,rhe,no
+P89,pound-force foot per inch,no
+P90,pound-force inch per inch,no
+P91,perm (0 ºC),no
+P92,perm (23 ºC),no
+P93,byte per second,no
+P94,kilobyte per second,no
+P95,megabyte per second,no
+P96,reciprocal volt,no
+P97,reciprocal radian,no
+P98,pascal to the power sum of stoichiometric numbers,no
+P99,mole per cubiv metre to the power sum of stoichiometric numbers,no
+PAL,pascal,no
+PD,pad,no
+PFL,proof litre,no
+PGL,proof gallon,no
+PI,pitch,no
+PLA,degree Plato,no
+PO,pound per inch of length,no
+PQ,page per inch,no
+PR,pair,no
+PS,pound-force per square inch,no
+PT,pint (US),yes
+PTD,dry pint (US),no
+PTI,pint (UK),no
+PTL,liquid pint (US),no
+PTN,portion,no
+Q10,joule per tesla,no
+Q11,erlang,no
+Q12,octet,no
+Q13,octet per second,no
+Q14,shannon,no
+Q15,hartley,no
+Q16,natural unit of information,no
+Q17,shannon per second,no
+Q18,hartley per second,no
+Q19,natural unit of information per second,no
+Q20,second per kilogramm,no
+Q21,watt square metre,no
+Q22,second per radian cubic metre,no
+Q23,weber to the power minus one,no
+Q24,reciprocal inch,no
+Q25,dioptre,no
+Q26,one per one,no
+Q27,newton metre per metre,no
+Q28,kilogram per square metre pascal second,no
+Q29,microgram per hectogram,no
+Q3,meal,no
+Q30,pH (potential of Hydrogen),no
+Q31,kilojoule per gram,no
+Q32,femtolitre,no
+Q33,picolitre,no
+Q34,nanolitre,no
+Q35,megawatts per minute,no
+Q36,square metre per cubic metre,no
+Q37,Standard cubic metre per day,no
+Q38,Standard cubic metre per hour,no
+Q39,Normalized cubic metre per day,no
+Q40,Normalized cubic metre per hour,no
+Q41,Joule per normalised cubic metre,no
+Q42,Joule per standard cubic metre,no
+QA,page - facsimile,no
+QAN,quarter (of a year),no
+QB,page - hardcopy,no
+QR,quire,no
+QT,quart (US),yes
+QTD,dry quart (US),no
+QTI,quart (UK),no
+QTL,liquid quart (US),no
+QTR,quarter (UK),no
+R1,pica,no
+R9,thousand cubic metre,no
+RH,running or operating hour,no
+RM,ream,no
+ROM,room,no
+RP,pound per ream,no
+RPM,revolutions per minute,no
+RPS,revolutions per second,no
+RT,revenue ton mile,no
+S3,square foot per second,no
+S4,square metre per second,no
+SAN,half year (6 months),no
+SCO,score,no
+SCR,scruple,no
+SEC,second [unit of time],no
+SET,set,no
+SG,segment,no
+SHT,shipping ton,yes
+SIE,siemens,no
+SM3,Standard cubic metre,no
+SMI,mile (statute mile),no
+SQ,square,no
+SQR,"square, roofing",no
+SR,strip,no
+STC,stick,no
+STI,stone (UK),no
+STK,"stick, cigarette",no
+STL,standard litre,no
+STN,ton (US) or short ton (UK/US),no
+STW,straw,no
+SW,skein,no
+SX,shipment,no
+SYR,syringe,no
+T0,telecommunication line in service,no
+T3,thousand piece,no
+TAH,kiloampere hour (thousand ampere hour),no
+TAN,total acid number,no
+TI,thousand square inch,no
+TIC,"metric ton, including container",no
+TIP,"metric ton, including inner packaging",no
+TKM,tonne kilometre,no
+TMS,"kilogram of imported meat, less offal",no
+TNE,tonne (metric ton),no
+TP,ten pack,no
+TPI,teeth per inch,no
+TPR,ten pair,no
+TQD,thousand cubic metre per day,no
+TRL,trillion (EUR),no
+TST,ten set,no
+TTS,ten thousand sticks,no
+U1,treatment,no
+U2,tablet,no
+UA,torr,yes
+UB,telecommunication line in service average,no
+UC,telecommunication port,no
+VA,volt - ampere per kilogram,no
+VLT,volt,no
+VP,percent volume,no
+W2,wet kilo,no
+WA,watt per kilogram,no
+WB,wet pound,no
+WCD,cord,no
+WE,wet ton,no
+WEB,weber,no
+WEE,week,no
+WG,wine gallon,no
+WHR,watt hour,no
+WM,working month,no
+WSD,standard,no
+WTT,watt,no
+WW,millilitre of water,yes
+X1,Gunter's chain,no
+YDK,square yard,no
+YDQ,cubic yard,no
+YRD,yard,no
+Z11,hanging container,no
+Z9,nanomole,no
+ZP,page,no
+ZZ,mutually defined,no
