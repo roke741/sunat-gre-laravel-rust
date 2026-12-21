@@ -14,7 +14,12 @@ pub fn fixture_json(name: &str) -> Value {
 
 pub fn issuer() -> Issuer {
     Issuer {
-        ruc: "20123456789".into(),
+        ruc: "20123456786".into(),
         name: "Test Issuer S.A.C.".into(),
     }
+}
+
+/// The fixed "current" Lima time the fixtures are written against.
+pub fn now() -> jiff::civil::DateTime {
+    jiff::civil::date(2026, 12, 20).at(12, 0, 0, 0)
 }

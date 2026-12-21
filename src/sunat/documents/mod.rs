@@ -34,7 +34,14 @@ pub struct PreparedDocument {
 pub trait DocumentType: Send + Sync + 'static {
     fn key(&self) -> &'static str;
     fn type_code(&self) -> &'static str;
-    fn prepare(&self, input: &Value, issuer: &Issuer) -> Result<PreparedDocument, ValidationErrors>;
+    /// Validates the input and builds the template context. `now` is the
+    /// current date and time in Lima, against which SUNAT checks the issue date.
+    fn prepare(
+        &self,
+        input: &Value,
+        issuer: &Issuer,
+        now: jiff::civil::DateTime,
+    ) -> Result<PreparedDocument, ValidationErrors>;
 }
 
 /// Document types this API can issue.

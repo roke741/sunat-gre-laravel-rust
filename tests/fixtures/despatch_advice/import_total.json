@@ -1,0 +1,64 @@
+{
+  "type": "sender",
+  "series": "T001",
+  "number": 1,
+  "issue_date": "2026-12-20",
+  "issue_time": "10:30:00",
+  "note": "Deliver to the warehouse gate",
+  "recipient": {
+    "document_type": "6",
+    "document_number": "20123456786",
+    "name": "Test Issuer S.A.C."
+  },
+  "transfer": {
+    "reason_code": "08",
+    "transport_mode": "02",
+    "start_date": "2026-12-20",
+    "gross_weight": "12.500",
+    "weight_unit": "KGM",
+    "package_count": 3,
+    "indicators": [
+      "SUNAT_Envio_IndicadorTrasladoTotalDAMoDS"
+    ]
+  },
+  "origin": {
+    "ubigeo": "070101",
+    "address": "Terminal Portuario del Callao"
+  },
+  "destination": {
+    "ubigeo": "150131",
+    "address": "Jr. Destination 456, San Isidro"
+  },
+  "vehicles": [
+    {
+      "plate": "ABC123"
+    }
+  ],
+  "drivers": [
+    {
+      "document_type": "1",
+      "document_number": "12345678",
+      "first_name": "Juan",
+      "last_name": "Pérez",
+      "license_number": "Q12345678"
+    }
+  ],
+  "items": [
+    {
+      "description": "Imported servers",
+      "quantity": "3",
+      "unit_code": "U"
+    }
+  ],
+  "related_documents": [
+    {
+      "type": "50",
+      "series_number": "118-2026-10-654321"
+    }
+  ],
+  "port": {
+    "type": "1",
+    "code": "CLL",
+    "name": "Callao"
+  }
+}

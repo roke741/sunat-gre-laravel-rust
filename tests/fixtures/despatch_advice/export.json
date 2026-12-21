@@ -1,0 +1,66 @@
+{
+  "type": "sender",
+  "series": "T001",
+  "number": 1,
+  "issue_date": "2026-12-20",
+  "issue_time": "10:30:00",
+  "note": "Deliver to the warehouse gate",
+  "recipient": {
+    "document_type": "6",
+    "document_number": "20444444445",
+    "name": "Freight Forwarder S.A.C."
+  },
+  "transfer": {
+    "reason_code": "09",
+    "transport_mode": "02",
+    "start_date": "2026-12-20",
+    "gross_weight": "12.500",
+    "weight_unit": "KGM",
+    "package_count": 2,
+    "items_gross_weight": "10.000",
+    "weight_difference_reason": "Embalaje de exportación"
+  },
+  "origin": {
+    "ubigeo": "150101",
+    "address": "Av. Example 123, Lima"
+  },
+  "destination": {
+    "ubigeo": "070101",
+    "address": "Terminal Portuario del Callao"
+  },
+  "vehicles": [
+    {
+      "plate": "ABC123"
+    }
+  ],
+  "drivers": [
+    {
+      "document_type": "1",
+      "document_number": "12345678",
+      "first_name": "Juan",
+      "last_name": "Pérez",
+      "license_number": "Q12345678"
+    }
+  ],
+  "items": [
+    {
+      "code": "SKU-1",
+      "description": "Laptop 14 inch",
+      "quantity": "2",
+      "unit_code": "U",
+      "dam_number": "118-2026-40-123456",
+      "dam_series": "1"
+    }
+  ],
+  "related_documents": [
+    {
+      "type": "50",
+      "series_number": "118-2026-40-123456"
+    }
+  ],
+  "port": {
+    "type": "1",
+    "code": "CLL",
+    "name": "Callao"
+  }
+}

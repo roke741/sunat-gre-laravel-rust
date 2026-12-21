@@ -16,6 +16,8 @@ Every SUNAT validation that applies to the sender despatch advice (*Guía de Rem
 - **Roles:** `vehicles[0]` is the main vehicle and `vehicles[1..]` are secondary (at most 2). `drivers[0]` is the main driver (`JobTitle` `Principal`) and `drivers[1..]` are secondary (`Secundario`, at most 2).
 - **Date window:** SUNAT compares against its reception date and time. Validate against the current America/Lima (UTC-5) date and time.
 - **(new)** marks a JSON path that is not in the current API contract.
+- **Test names:** every `rejects_`/`accepts_` name is a test in `tests/sunat_validation.rs`. `builds_` rows and `signature_verifies_after_packaging` are not input validation: the XML renderer, signing and packaging tests (Tasks 5–8) cover them.
+- **Paths:** errors use the JSON path with brackets, for example `items[0].unit_code` or `transfer.indicators[1]`. Rules marked `[]` or `[1..]` report the exact index.
 
 ## Offline-checkable rules
 
@@ -155,7 +157,7 @@ Every SUNAT validation that applies to the sender despatch advice (*Guía de Rem
 | ERR-3422 | `containers[].seal` (new) | Required when the container has a number, MCC is absent, and either reason 09 without TOTAL, or reason 08/09/19 with TOTAL. | yes | A seal number is required for each container. | rejects_export_container_without_seal |
 | ERR-3495 | `containers[].seal` (new) | Reason 19 with MCC, when the matching item line has 7028 = `0` (not empty): required. | yes | A seal number is required for a non-empty container. | rejects_loaded_manifest_container_without_seal |
 | ERR-3423 | `containers[].seal` (new) | Must not repeat across containers. | yes | Seal numbers must not repeat. | rejects_duplicate_seal_number |
-| ERR-3628 | `containers[].seal` (new) | Reason 19 with a type 92: must not be sent. | yes | Seals are not allowed with a port delivery order. | rejects_seal_with_port_order |
+| ERR-3628 | `containers[].seal` (new) | Reason 19 with a type 92: must not be sent. | yes | Containers are not allowed with a port delivery order. | rejects_seal_with_port_order |
 | OBS-4074 | `containers[].seal` (new) | Reasons 08, 09 and 19: up to 100 characters `[A-Z0-9,]`, not all zeros. | yes | The seal number must use uppercase letters, digits and commas only. | rejects_seal_with_spaces |
 | ERR-2532 | `transfer.transport_mode` | Required. | yes | The transport mode is required. | rejects_missing_transport_mode |
 | ERR-2773 | `transfer.transport_mode` | Must be `01` or `02` (catalog 18). | yes | The transport mode must be 01 (public) or 02 (private). | rejects_unknown_transport_mode |
@@ -170,7 +172,7 @@ Every SUNAT validation that applies to the sender despatch advice (*Guía de Rem
 | ERR-3344 | `transfer.indicators[]` | No indicator may repeat. | yes | Indicators must not repeat. | rejects_duplicate_indicator |
 | ERR-3392 | `transfer.indicators[]` | TOTAL is only allowed with reasons 08, 09 and 19. | yes | The total DAM/DS transfer indicator is only allowed for imports, exports and foreign goods. | rejects_total_dam_indicator_on_sale |
 | ERR-3485 | `transfer.indicators[]` | Reason 19 with a type 91 or 92: TOTAL is not allowed. | yes | The total DAM/DS transfer indicator requires a DAM or DS. | rejects_total_dam_indicator_with_cargo_manifest |
-| OBS-4437 | `transfer.indicators[]` | Reason 08 without TOTAL: observation (the issuer is responsible for pending balances). | yes | Partial import transfers are accepted with an observation; consider the total DAM/DS indicator. | warns_partial_import_without_total_indicator |
+| OBS-4437 | `transfer.indicators[]` | Reason 08 without TOTAL: observation (the issuer is responsible for pending balances). | yes (accepted: observation only) | Partial import transfers are accepted with an observation; consider the total DAM/DS indicator. | accepts_partial_import_without_total_indicator |
 | ERR-3450 | `transfer.indicators[]` | Mode 02: VCT is not allowed. | yes | The carrier vehicles and drivers indicator is not allowed for private transport. | rejects_carrier_vehicles_indicator_on_private_transport |
 | ERR-3451 | `transfer.indicators[]` | Mode 01: VCT and M1L cannot be combined. | yes | The carrier vehicles and drivers indicator cannot be combined with the M1/L indicator. | rejects_carrier_vehicles_with_m1l_indicator |
 | ERR-3615 | `transfer.indicators[]` | Mode 01: VCT and scheduled transshipment cannot be combined. | yes | The carrier vehicles and drivers indicator cannot be combined with scheduled transshipment. | rejects_carrier_vehicles_with_transshipment_indicator |
@@ -187,7 +189,7 @@ Every SUNAT validation that applies to the sender despatch advice (*Guía de Rem
 | OBS-4391 | `carrier.mtc_registration` | Mode 01 without M1L: required and not empty. | yes | The carrier MTC registration number is required. | rejects_public_transport_without_mtc_registration |
 | OBS-4392 | `carrier.mtc_registration` | Mode 01 without M1L: up to 20 characters `[A-Z0-9]`, not all zeros. | yes | The MTC registration must have up to 20 uppercase letters or digits. | rejects_mtc_registration_with_dash |
 | ERR-3353 | (builder) `CarrierParty` | A single `cac:PartyLegalEntity` holds the name and MTC number. | yes | Only one carrier legal entity is allowed. | builds_single_carrier_legal_entity |
-| OBS-4396, ERR-3353, OBS-4394, OBS-4395, OBS-4397 | `carrier.authorization_number`, `carrier.authorization_entity` (new) | Optional: 3–50 single-line characters, only one, entity in D-37, sent together. | yes | The carrier special authorization and its entity must be sent together. | rejects_carrier_authorization_without_entity |
+| OBS-4396, ERR-3353, OBS-4394, OBS-4395, OBS-4397 | `carrier.authorization_number`, `carrier.authorization_entity` (new) | Optional: 3–50 single-line characters, only one, entity in D-37, sent together. | yes | The authorization number and its issuing entity must be sent together. | rejects_carrier_authorization_without_entity |
 | ERR-2566 | `vehicles[0].plate` | Required when mode 02 without M1L, or mode 01 with VCT and without M1L. | yes | The vehicle plate is required. | rejects_private_transport_without_vehicle |
 | ERR-3354 | `vehicles[0].plate` | Mode 01 without M1L and without VCT: must not be sent. | yes | Vehicle data is only allowed for public transport when the carrier vehicles indicator is set. | rejects_vehicle_on_public_transport_without_indicator |
 | ERR-2567 | `vehicles[].plate` | 6–8 characters `[A-Z0-9]`, no spaces or dashes, not all zeros. | yes | The plate must have 6 to 8 uppercase letters or digits without dashes. | rejects_plate_with_dash |
@@ -195,14 +197,14 @@ Every SUNAT validation that applies to the sender despatch advice (*Guía de Rem
 | ERR-3452 | `vehicles[0].registration_certificate` (new) | Mode 01 without VCT: must not be sent. | yes | Vehicle registration data is not allowed without the carrier vehicles indicator. | rejects_tuc_on_public_transport_without_indicator |
 | ERR-3355 | `vehicles[].registration_certificate` (new) | 10–15 characters `[A-Z0-9]`, not all zeros. | yes | The TUC or registration certificate must have 10 to 15 uppercase letters or digits. | rejects_short_tuc |
 | ERR-3452 | `vehicles[0].authorization_number` (new) | With M1L, or mode 01 without M1L and without VCT: must not be sent. | yes | Vehicle authorizations are not allowed in this case. | rejects_vehicle_authorization_with_m1l |
-| OBS-4406, ERR-3356, OBS-4403, OBS-4407, OBS-4405 | `vehicles[].authorization_number`, `vehicles[].authorization_entity` (new) | Optional: 3–50 single-line characters, one per vehicle, entity in D-37, sent together. | yes | The vehicle authorization and its entity must be sent together. | rejects_vehicle_authorization_without_entity |
+| OBS-4406, ERR-3356, OBS-4403, OBS-4407, OBS-4405 | `vehicles[].authorization_number`, `vehicles[].authorization_entity` (new) | Optional: 3–50 single-line characters, one per vehicle, entity in D-37, sent together. | yes | The authorization number and its issuing entity must be sent together. | rejects_vehicle_authorization_without_entity |
 | OBS-4389 | `vehicles[1..]` | At most 2 secondary vehicles. | yes | At most two secondary vehicles are allowed. | rejects_three_secondary_vehicles |
 | ERR-3453 | `vehicles[1..].plate` | With M1L, or mode 01 without M1L and without VCT: must not be sent. | yes | Secondary vehicles are not allowed in this case. | rejects_secondary_vehicle_with_m1l |
-| ERR-3454 | `vehicles[1..].registration_certificate`, `authorization_number` (new) | Mode 01 without VCT, or M1L (authorization): must not be sent. | yes | Secondary vehicle registration data is not allowed in this case. | rejects_secondary_vehicle_tuc_without_indicator |
+| ERR-3454 | `vehicles[1..].registration_certificate`, `authorization_number` (new) | Mode 01 without VCT, or M1L (authorization): must not be sent. | yes | Secondary vehicles are not allowed in this case. | rejects_secondary_vehicle_tuc_without_indicator |
 | ERR-3357 | `drivers[0]` | Required when mode 02 without M1L, or mode 01 with VCT and without M1L. | yes | A main driver is required. | rejects_private_transport_without_driver |
 | ERR-3358 | (builder) `drivers[]` | Exactly one `JobTitle` `Principal`. | yes | Only one main driver is allowed. | builds_single_main_driver |
 | ERR-3455 | `drivers[0].*` | With M1L, or mode 01 without M1L and without VCT: no main driver data. | yes | Driver data is not allowed in this case. | rejects_driver_on_public_transport_without_indicator |
-| ERR-3456 | `drivers[1..].*` | With M1L, or mode 01 without M1L and without VCT: no secondary driver data. | yes | Secondary driver data is not allowed in this case. | rejects_secondary_driver_with_m1l |
+| ERR-3456 | `drivers[1..].*` | With M1L, or mode 01 without M1L and without VCT: no secondary driver data. | yes | Driver data is not allowed in this case. | rejects_secondary_driver_with_m1l |
 | (none) | `drivers[1..]` | At most 2 secondary drivers ("incremental hasta 2"; the carrier rule OBS-4376 has no Remitente code). | yes | At most two secondary drivers are allowed. | rejects_three_secondary_drivers |
 | ERR-2570 | `drivers[].document_type` | Required for the main driver when one is required. Required for a secondary driver that has a document number. | yes | The driver document type is required. | rejects_driver_without_document_type |
 | ERR-2571 | `drivers[].document_type` | Must be in catalog 06 and must not be `6`. | yes | The driver document type must be a personal ID, not a RUC. | rejects_driver_with_ruc |
@@ -268,7 +270,7 @@ Every SUNAT validation that applies to the sender despatch advice (*Guía de Rem
 | OBS-4085 | `items[].code` | Optional: up to 30 characters, single-line. | yes | The item code must have up to 30 characters on one line. | rejects_item_code_longer_than_30 |
 | ERR-3372 | `items[].sunat_product_code` | Required when `items[].normalized_good` (7022) = 1 and no TOTAL. | yes | Normalized goods require a SUNAT product code. | rejects_normalized_good_without_product_code |
 | ERR-3002 | `items[].sunat_product_code` | Numeric, up to 8 digits, not all zeros. | yes | The SUNAT product code must be numeric with up to 8 digits. | rejects_product_code_with_letters |
-| ERR-3373 | `items[].sunat_product_code` | Must exist in catalog 25 (UNSPSC). | yes | The SUNAT product code does not exist. | rejects_unknown_product_code |
+| ERR-3373 | `items[].sunat_product_code` | Must exist in catalog 25 (UNSPSC). | no (catalog 25 is not vendored; SUNAT checks it) | The SUNAT product code does not exist. | — |
 | ERR-3425 | `items[].sunat_product_code` | With `normalized_good` = 1 and no TOTAL: must be in catalog 62. | yes | The product code is not a normalized good. | rejects_normalized_good_with_unlisted_product_code |
 | ERR-3375 | `items[].gtin` (new) | Optional: alphanumeric, up to 14. | yes | The GTIN must have up to 14 characters. | rejects_gtin_longer_than_14 |
 | OBS-4335 | (builder) GTIN `schemeID` | One of `GTIN-8`, `GTIN-12`, `GTIN-13`, `GTIN-14`, chosen from the GTIN length. | yes | The GTIN type must match its length. | builds_gtin_scheme_from_length |
@@ -303,6 +305,22 @@ Every SUNAT validation that applies to the sender despatch advice (*Guía de Rem
 | OBS-4258, OBS-4259 | (builder) `DeliveredQuantity@unitCodeListID`, `@unitCodeListAgencyName` | `UN/ECE rec 20` / `United Nations Economic Commission for Europe` when emitted. | yes | Unit attributes must use the UN/ECE values. | builds_exact_unit_attributes |
 | ERR-1059 | (builder) `ext:UBLExtensions` signature | The XML must carry an XMLDSig signature. | yes | The despatch advice must be signed. | builds_signed_xml |
 | ERR-2335 | (builder) signature | Nothing may change the XML after signing (no re-serialization or pretty printing). | yes | The signed XML must not be altered. | signature_verifies_after_packaging |
+
+## Additional checks (ours, stricter than SUNAT's offline rules)
+
+SUNAT does not reject these offline, but each one prevents a rejection against its registries or keeps the input unambiguous.
+
+| Check | field | English message | test name |
+|---|---|---|---|
+| RUC check digit (module 11) on every RUC: issuer, recipient, supplier, buyer, carrier, establishments, related document issuers. A RUC that fails it cannot exist at SUNAT (ERR-3443, ERR-3348, ERR-3412…). | any RUC | The RUC check digit is invalid. | rejects_recipient_ruc_with_bad_check_digit, rejects_issuer_ruc_with_bad_check_digit, rejects_related_issuer_ruc_with_bad_check_digit |
+| Number must be at least 1. | `number` | The number must have 1 to 8 digits. | rejects_number_zero |
+| Series must be uppercase. | `series` | The series must be T followed by 3 uppercase letters or digits. | rejects_lowercase_series |
+| The carrier handover date is only emitted for public transport, so it is refused elsewhere instead of being dropped. | `transfer.carrier_handover_date` | The carrier handover date is only allowed for public transport. | rejects_handover_date_on_private_transport |
+| A port or airport is only meaningful for reasons 08, 09 and 19. | `port` | A port or airport is only allowed for imports, exports and foreign goods. | rejects_port_on_sale |
+| The GTIN length picks its `schemeID` (OBS-4335), so it must be 8, 12, 13 or 14 digits. | `items[].gtin` | The GTIN must have 8, 12, 13 or 14 digits. | rejects_gtin_with_invalid_length |
+| Units deleted from UN/ECE Rec. 20 (for example `BX`, `PK`) are refused. | `items[].unit_code` | The item unit of measure is not a valid UN/ECE code. | rejects_deleted_un_ece_unit_code |
+| Reason 13 descriptions: Spanish connectors (y, de, la, para…) count as filler, so "Venta y compra" is still only keywords. | `transfer.reason_description` | The transfer reason description must explain the reason, not repeat a generic keyword. | rejects_reason_description_only_repeated_keywords |
+| Unknown JSON fields are refused, and shape errors (wrong type, missing required object) are reported on their path. | any | The X field is not allowed. / The X field has an invalid type: expected …. | tests/sunat_documents.rs |
 
 ## Rules that need SUNAT registries (not offline-checkable)
 

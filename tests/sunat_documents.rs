@@ -2,7 +2,7 @@ mod support;
 
 use app::sunat::documents::{KNOWN_UNSUPPORTED, ValidationErrors, find, parse_decimal};
 use serde_json::json;
-use support::{fixture_json, issuer};
+use support::{fixture_json, issuer, now};
 
 #[laravel::test]
 fn registry_finds_sender_only() {
@@ -43,7 +43,7 @@ fn decimal_inputs_are_normalized_or_rejected() {
 fn sender_prepares_id_and_type_code() {
     let doc = find("sender")
         .unwrap()
-        .prepare(&fixture_json("private_sale"), &issuer())
+        .prepare(&fixture_json("private_sale"), &issuer(), now())
         .unwrap();
 
     assert_eq!(
@@ -52,7 +52,7 @@ fn sender_prepares_id_and_type_code() {
     );
     assert_eq!((doc.series.as_str(), doc.number), ("T001", 1));
     assert_eq!(doc.issue_date.to_string(), "2026-12-20");
-    assert_eq!(doc.context["issuer"]["ruc"], "20123456789");
+    assert_eq!(doc.context["issuer"]["ruc"], "20123456786");
     assert_eq!(doc.context["items"][1]["description"], "USB mouse");
 }
 
@@ -85,7 +85,7 @@ fn invalid_issue_date_is_reported_on_its_path() {
 
     assert_eq!(
         errors.0["issue_date"],
-        vec!["The issue date must be a valid date in YYYY-MM-DD format.".to_string()]
+        vec!["The issue date must use the format YYYY-MM-DD.".to_string()]
     );
 }
 
@@ -113,7 +113,7 @@ fn validation_errors_collect_messages_per_path() {
 }
 
 fn prepare_errors(input: serde_json::Value) -> ValidationErrors {
-    match find("sender").unwrap().prepare(&input, &issuer()) {
+    match find("sender").unwrap().prepare(&input, &issuer(), now()) {
         Ok(_) => panic!("expected validation errors"),
         Err(errors) => errors,
     }
@@ -122,14 +122,11 @@ fn prepare_errors(input: serde_json::Value) -> ValidationErrors {
 #[laravel::test]
 fn null_required_fields_are_reported_as_required() {
     let mut input = fixture_json("private_sale");
-    input["recipient"]["name"] = serde_json::Value::Null;
+    input["series"] = serde_json::Value::Null;
 
     let errors = prepare_errors(input);
 
-    assert_eq!(
-        errors.0["recipient.name"],
-        vec!["The name field is required.".to_string()]
-    );
+    assert_eq!(errors.0["series"], vec!["The series field is required.".to_string()]);
 }
 
 #[laravel::test]

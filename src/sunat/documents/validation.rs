@@ -6,7 +6,11 @@ pub struct ValidationErrors(pub BTreeMap<String, Vec<String>>);
 
 impl ValidationErrors {
     pub fn add(&mut self, path: impl Into<String>, msg: impl Into<String>) {
-        self.0.entry(path.into()).or_default().push(msg.into());
+        let messages = self.0.entry(path.into()).or_default();
+        let msg = msg.into();
+        if !messages.contains(&msg) {
+            messages.push(msg);
+        }
     }
 
     pub fn is_empty(&self) -> bool {

@@ -1569,6 +1569,7 @@ dependencies = [
  "jiff",
  "laravel-rust",
  "mimalloc",
+ "regex",
  "rust_decimal",
  "serde",
  "serde_json",

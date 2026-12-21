@@ -1,0 +1,70 @@
+keyword,exact,within_text
+Otro,yes,no
+Otros,yes,no
+Traslado,yes,no
+Traslados,yes,no
+Transp,yes,no
+Transporte,yes,no
+Transportes,yes,no
+Varios,yes,yes
+Venta,yes,yes
+Ventas,yes,yes
+Vta,yes,yes
+Vta.,yes,yes
+Venta entrega a terceros,yes,yes
+Venta a terceros,yes,yes
+Venta con entrega a terceros,yes,yes
+Compra,yes,yes
+Compras,yes,yes
+Traslado entre establecimientos de la misma empresa,yes,yes
+Traslado entre establecimiento de la misma empresa,yes,yes
+Traslado entre establecimiento de la misma emp,yes,yes
+Traslado establecimientos de la misma emp,yes,yes
+Traslado establecimientos de misma emp,yes,yes
+Traslado entre establecimiento misma emp,yes,yes
+Consignación,yes,yes
+Consignacion,yes,yes
+Devolución,yes,yes
+Devolucion,yes,yes
+Recojo de bienes transformados,yes,yes
+Recojo bienes transformados,yes,yes
+Recojo bs transformados,yes,yes
+Recojo de bien transformado,yes,yes
+Recojo bien transformado,yes,yes
+Importación,yes,yes
+Importacion,yes,yes
+Exportación,yes,no
+Exportacion,yes,no
+Venta sujeta a confirmación del comprador,yes,yes
+Venta sujeta a confirmación,yes,yes
+Vta sujeta a confirmación,yes,yes
+Venta sujeta a confirmacion del comprador,yes,yes
+Venta sujeta a confirmacion,yes,yes
+Vta sujeta a confirmacion,yes,yes
+Traslado de bienes para transformación,yes,yes
+Traslado bienes para transformación,yes,yes
+Traslado bs para transformación,yes,yes
+Traslado de bien para transformación,yes,yes
+Traslado bien para transformación,yes,yes
+Traslado de bienes para transformacion,yes,yes
+Traslado bienes para transformacion,yes,yes
+Traslado de bien para transformacion,yes,yes
+Traslado bien para transformacion,yes,yes
+Traslado emisor itinerante de comprobantes de pago,yes,yes
+Traslado emisor itinerante de comprobantes,yes,yes
+Traslado emisor itinerante de cp,yes,yes
+Traslado emisor itinerante de cdp,yes,yes
+Traslado emisor itinerante comprobantes de pago,yes,yes
+Traslado emisor itinerante comprobantes,yes,yes
+Traslado emisor itinerante cp,yes,yes
+Traslado emisor itinerante cdp,yes,yes
+Emisor itinerante de comprobantes de pago,yes,yes
+Emisor itinerante de comprobantes,yes,yes
+Emisor itinerante de cp,yes,yes
+Emisor itinerante de cdp,yes,yes
+Emisor itinerante comprobantes de pago,yes,yes
+Emisor itinerante comprobantes,yes,yes
+Emisor itinerante cp,yes,yes
+Emisor itinerante cdp,yes,yes
+Emisor itinerante,yes,yes
+Traslado itinerante,yes,yes

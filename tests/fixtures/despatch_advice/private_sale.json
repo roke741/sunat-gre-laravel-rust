@@ -7,7 +7,7 @@
   "note": "Deliver to the warehouse gate",
   "recipient": {
     "document_type": "6",
-    "document_number": "20100070970",
+    "document_number": "20600000005",
     "name": "Customer Company S.A.C."
   },
   "transfer": {
@@ -26,7 +26,11 @@
     "ubigeo": "150131",
     "address": "Jr. Destination 456, San Isidro"
   },
-  "vehicles": [{ "plate": "ABC123" }],
+  "vehicles": [
+    {
+      "plate": "ABC123"
+    }
+  ],
   "drivers": [
     {
       "document_type": "1",
@@ -37,10 +41,24 @@
     }
   ],
   "items": [
-    { "code": "SKU-1", "description": "Laptop 14 inch", "quantity": "2", "unit_code": "NIU" },
-    { "code": "SKU-2", "description": "USB mouse", "quantity": 5, "unit_code": "NIU" }
+    {
+      "code": "SKU-1",
+      "description": "Laptop 14 inch",
+      "quantity": "2",
+      "unit_code": "NIU"
+    },
+    {
+      "code": "SKU-2",
+      "description": "USB mouse",
+      "quantity": 5,
+      "unit_code": "NIU"
+    }
   ],
   "related_documents": [
-    { "type": "01", "series_number": "F001-123", "issuer_ruc": "20123456789" }
+    {
+      "type": "01",
+      "series_number": "F001-123",
+      "issuer_ruc": "20123456786"
+    }
   ]
 }
