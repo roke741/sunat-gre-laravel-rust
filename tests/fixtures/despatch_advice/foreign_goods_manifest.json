@@ -1,0 +1,72 @@
+{
+    "type": "sender",
+    "series": "T001",
+    "number": 1,
+    "issue_date": "2026-12-20",
+    "issue_time": "10:30:00",
+    "note": "Deliver to the warehouse gate",
+    "recipient": {
+        "document_type": "6",
+        "document_number": "20600000005",
+        "name": "Customer Company S.A.C."
+    },
+    "transfer": {
+        "reason_code": "19",
+        "transport_mode": "02",
+        "start_date": "2026-12-20",
+        "gross_weight": "12.500",
+        "weight_unit": "KGM",
+        "indicators": ["SUNAT_Envio_IndicadorTrasladoContenedorManifiestoCarga"]
+    },
+    "origin": {
+        "ubigeo": "070101",
+        "address": "Terminal Portuario del Callao"
+    },
+    "destination": {
+        "ubigeo": "150131",
+        "address": "Jr. Destination 456, San Isidro",
+        "establishment_code": "0002",
+        "establishment_ruc": "20600000005"
+    },
+    "vehicles": [
+        {
+            "plate": "ABC123"
+        }
+    ],
+    "drivers": [
+        {
+            "document_type": "1",
+            "document_number": "12345678",
+            "first_name": "Juan",
+            "last_name": "Pérez",
+            "license_number": "Q12345678"
+        }
+    ],
+    "items": [
+        {
+            "description": "Container with spare parts",
+            "manifest_transport_document": "BL-2026-001",
+            "manifest_line": "1",
+            "manifest_container": "MSKU1234567",
+            "manifest_seal": "SEAL123",
+            "empty_container": false
+        }
+    ],
+    "related_documents": [
+        {
+            "type": "91",
+            "series_number": "01-118-1-2026-123"
+        }
+    ],
+    "port": {
+        "type": "1",
+        "code": "CLL",
+        "name": "Callao"
+    },
+    "containers": [
+        {
+            "number": "MSKU1234567",
+            "seal": "SEAL123"
+        }
+    ]
+}

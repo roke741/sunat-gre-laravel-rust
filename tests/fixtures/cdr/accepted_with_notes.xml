@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApplicationResponse xmlns="urn:oasis:names:specification:ubl:schema:xsd:ApplicationResponse-2" xmlns:b="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:a="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
+  <b:UBLVersionID>2.0</b:UBLVersionID>
+  <b:CustomizationID>1.0</b:CustomizationID>
+  <b:ID>202600000002</b:ID>
+  <b:IssueDate>2026-12-20</b:IssueDate>
+  <b:IssueTime>12:00:00</b:IssueTime>
+  <b:ResponseDate>2026-12-20</b:ResponseDate>
+  <b:ResponseTime>12:00:05</b:ResponseTime>
+  <b:Note>4369 - El dato ingresado como descripci&#243;n del motivo de traslado no corresponde</b:Note>
+  <b:Note><![CDATA[4155 - El dato ingresado en la dirección & el ubigeo no coinciden]]></b:Note>
+  <a:DocumentResponse>
+    <a:Response>
+      <b:ReferenceID>T001-2</b:ReferenceID>
+      <b:ResponseCode>0</b:ResponseCode>
+      <b:Description>El Comprobante numero T001-2, ha sido aceptado</b:Description>
+    </a:Response>
+    <a:DocumentReference>
+      <b:ID>T001-2</b:ID>
+    </a:DocumentReference>
+  </a:DocumentResponse>
+</ApplicationResponse>

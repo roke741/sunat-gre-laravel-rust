@@ -1,0 +1,14 @@
+{% for doc in related_documents %}
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>{{ doc.series_number }}</cbc:ID>
+        <cbc:DocumentTypeCode listAgencyName="PE:SUNAT" listName="Documento relacionado al transporte" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo61">{{ doc.type }}</cbc:DocumentTypeCode>
+        <cbc:DocumentType>{{ doc.description }}</cbc:DocumentType>
+{% if doc.issuer_ruc %}
+        <cac:IssuerParty>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="6" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">{{ doc.issuer_ruc }}</cbc:ID>
+            </cac:PartyIdentification>
+        </cac:IssuerParty>
+{% endif %}
+    </cac:AdditionalDocumentReference>
+{% endfor %}

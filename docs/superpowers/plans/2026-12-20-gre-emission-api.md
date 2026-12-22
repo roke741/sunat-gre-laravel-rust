@@ -20,6 +20,20 @@
 - Nothing is sent to SUNAT production by any task. Only the owner does that, via the runbook (Task 14).
 - Test command: `cargo test` (PostgreSQL container from Task 1 must be running).
 - Every test uses `#[laravel::test]` (no-arg form for pure unit tests).
+- Framework syntax: follow `docs/laravel-rust-notes.md` (written in Task 1 from the 0.4.0 crate docs) and the crate docs it points to.
+
+## Framework Corrections (found in Task 1 — override any task text below)
+
+1. **Dates:** no chrono. Use `jiff::civil::Date` (the type behind `laravel::time::civil::Date`; add `jiff` at the same version laravel-rust uses) everywhere the plan says `chrono::NaiveDate`; `jiff::Timestamp` for `Certificate::not_after`. `src/sunat/` imports `jiff` directly, not `laravel::time`. Today's Lima date in app code: `laravel::now()` converted to `America/Lima`.
+2. **Model `type` column:** `#[column("type")] pub document_type: String`.
+3. **Config sections** are discovered automatically: only `pub mod sunat;` in `src/config/mod.rs`. Required env vars must get test values in `src/testing.rs` `with_envs`, or every test fails to boot.
+4. **No-arg tests** cannot use `client::fake()`, `laravel::config()`, storage or cache: those tests take `_app: Application` (Task 10, Task 11+).
+5. **JSON input:** handlers read `Json<serde_json::Value>`; requests need `Content-Type: application/json`. The framework trims strings and turns `""` into `null` before the handler: `input_hash` is computed on that normalized value (intended).
+6. **Errors:** `laravel::Error` is not `std::error::Error` → `IssueError::Internal(String)` built with `.map_err(|e| IssueError::Internal(e.to_string()))`. 401 via `laravel::abort!(401, "Unauthenticated.")`; 422 body built by hand `(StatusCode::UNPROCESSABLE_ENTITY, Json(json!({ "message": "The given data was invalid.", "errors": errors })))`. Constant-time compare with the `subtle` crate.
+7. **Duplicate race (Task 11):** use `first_or_create(..)`/`found_or_created()` or a nested `db::transaction` savepoint — never catch a unique violation inside an open transaction. The concurrency test must not hold a `db::transaction` across awaits (single test connection).
+8. **Workflow (Task 13):** everything with side effects (DB, HTTP, cache, `laravel::now()`) happens inside `run.step`. Steps return `Ok(enum)` for definitive outcomes (accepted, rejected, unauthorized, in process) and `Err` only for transient failures, which the step retries with `.tries(3).backoff([5.seconds(), 10.seconds()])`. Start with `.start().unique(id)`. Tests drive runs with `app.workflow(..)`, `app.travel(..)`, `run.advance()`.
+9. **HTTP tests (Task 12)** call `workflow::fake()` (the sync queue would otherwise run the workflow inside the request). Storage tests call `storage::fake("local")?` first.
+10. **HTTP fake patterns** match anywhere in the URL, first match wins: register `*/comprobantes/envios/*` before `*/comprobantes/*`. Timeouts cannot be faked; `client::failed_connection()` stands in for every transport failure.
 
 ## Review Focus
 

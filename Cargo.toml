@@ -1,0 +1,44 @@
+[package]
+name = "gre-emission-api"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.99"
+publish = false
+
+# Keep `app` as the library name when renaming the package.
+[lib]
+name = "app"
+
+[dependencies]
+base64 = "0.23"
+include_dir = "0.7"
+jiff = "1.1"
+laravel-rust = { version = "=0.4.0", features = ["database-postgres", "redis", "sqs"] }
+mimalloc = "0.1"
+minijinja = { version = "2.24", features = ["loader"] }
+p12-keystore = "0.4"
+quick-xml = "0.43"
+regex = "1"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
+rust_decimal = { version = "1", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_path_to_error = "0.1"
+sha2 = "0.11"
+subtle = "2.6.1"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros"] }
+tracing = "0.1"
+x509-cert = "0.3"
+zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[dev-dependencies]
+bergshamra = { version = "0.12", default-features = false, features = ["rustcrypto"] }

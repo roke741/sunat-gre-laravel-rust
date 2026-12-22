@@ -1,0 +1,202 @@
+{# GRE Remitente (09): UBL 2.1 DespatchAdvice, SUNAT customization 2.0. #}
+{% from "shared/parties.xml" import party, authorization %}
+<?xml version="1.0" encoding="UTF-8"?>
+<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+{% include "shared/ubl_extensions.xml" %}
+    <cbc:UBLVersionID>2.1</cbc:UBLVersionID>
+    <cbc:CustomizationID>2.0</cbc:CustomizationID>
+    <cbc:ID>{{ series }}-{{ number }}</cbc:ID>
+    <cbc:IssueDate>{{ issue_date }}</cbc:IssueDate>
+    <cbc:IssueTime>{{ issue_time }}</cbc:IssueTime>
+    <cbc:DespatchAdviceTypeCode listAgencyName="PE:SUNAT" listName="Tipo de Documento" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo01">09</cbc:DespatchAdviceTypeCode>
+{% if note %}
+    <cbc:Note>{{ note }}</cbc:Note>
+{% endif %}
+{% include "shared/related_documents.xml" %}
+    <cac:Signature>
+        <cbc:ID>{{ issuer.ruc }}</cbc:ID>
+        <cac:SignatoryParty>
+            <cac:PartyIdentification>
+                <cbc:ID>{{ issuer.ruc }}</cbc:ID>
+            </cac:PartyIdentification>
+            <cac:PartyName>
+                <cbc:Name>{{ issuer.name }}</cbc:Name>
+            </cac:PartyName>
+        </cac:SignatoryParty>
+        <cac:DigitalSignatureAttachment>
+            <cac:ExternalReference>
+                <cbc:URI>#SignatureSP</cbc:URI>
+            </cac:ExternalReference>
+        </cac:DigitalSignatureAttachment>
+    </cac:Signature>
+    <cac:DespatchSupplierParty>
+{{ party({"document_type": "6", "document_number": issuer.ruc, "name": issuer.name}) }}
+    </cac:DespatchSupplierParty>
+    <cac:DeliveryCustomerParty>
+{{ party(recipient) }}
+    </cac:DeliveryCustomerParty>
+{% if buyer and buyer.document_number %}
+    <cac:BuyerCustomerParty>
+{{ party(buyer) }}
+    </cac:BuyerCustomerParty>
+{% endif %}
+{% if supplier and supplier.document_number %}
+    <cac:SellerSupplierParty>
+{{ party(supplier) }}
+    </cac:SellerSupplierParty>
+{% endif %}
+    <cac:Shipment>
+        <cbc:ID>SUNAT_Envio</cbc:ID>
+        <cbc:HandlingCode listAgencyName="PE:SUNAT" listName="Motivo de traslado" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo20">{{ transfer.reason_code }}</cbc:HandlingCode>
+{% if transfer.reason_description %}
+        <cbc:HandlingInstructions>{{ transfer.reason_description }}</cbc:HandlingInstructions>
+{% endif %}
+{% if transfer.weight_difference_reason %}
+        <cbc:Information>{{ transfer.weight_difference_reason }}</cbc:Information>
+{% endif %}
+{% if transfer.gross_weight %}
+        <cbc:GrossWeightMeasure unitCode="{{ transfer.weight_unit }}">{{ transfer.gross_weight }}</cbc:GrossWeightMeasure>
+{% endif %}
+{% if transfer.items_gross_weight %}
+        <cbc:NetWeightMeasure unitCode="KGM">{{ transfer.items_gross_weight }}</cbc:NetWeightMeasure>
+{% endif %}
+{% if transfer.package_count %}
+        <cbc:TotalTransportHandlingUnitQuantity>{{ transfer.package_count }}</cbc:TotalTransportHandlingUnitQuantity>
+{% endif %}
+{% for indicator in transfer.indicators %}
+        <cbc:SpecialInstructions>{{ indicator }}</cbc:SpecialInstructions>
+{% endfor %}
+        <cac:ShipmentStage>
+            <cbc:TransportModeCode listName="Modalidad de traslado" listAgencyName="PE:SUNAT" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo18">{{ transfer.transport_mode }}</cbc:TransportModeCode>
+{% if transfer.start_date %}
+            <cac:TransitPeriod>
+                <cbc:StartDate>{{ transfer.start_date }}</cbc:StartDate>
+            </cac:TransitPeriod>
+{% endif %}
+{% if carrier and carrier.document_number %}
+            <cac:CarrierParty>
+                <cac:PartyIdentification>
+                    <cbc:ID schemeID="{{ carrier.document_type }}" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">{{ carrier.document_number }}</cbc:ID>
+                </cac:PartyIdentification>
+                <cac:PartyLegalEntity>
+                    <cbc:RegistrationName>{{ carrier.name }}</cbc:RegistrationName>
+{% if carrier.mtc_registration %}
+                    <cbc:CompanyID>{{ carrier.mtc_registration }}</cbc:CompanyID>
+{% endif %}
+                </cac:PartyLegalEntity>
+{% if carrier.authorization_number %}
+                <cac:AgentParty>
+                    <cac:PartyLegalEntity>
+                        {{ authorization("CompanyID", carrier.authorization_number, carrier.authorization_entity) }}
+                    </cac:PartyLegalEntity>
+                </cac:AgentParty>
+{% endif %}
+            </cac:CarrierParty>
+{% endif %}
+{% if transfer.carrier_handover_date %}
+            <cac:LoadingTransportEvent>
+                <cbc:OccurrenceDate>{{ transfer.carrier_handover_date }}</cbc:OccurrenceDate>
+            </cac:LoadingTransportEvent>
+{% endif %}
+{% for driver in drivers %}
+            <cac:DriverPerson>
+{% if driver.document_number %}
+                <cbc:ID schemeID="{{ driver.document_type }}" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">{{ driver.document_number }}</cbc:ID>
+{% endif %}
+{% if driver.first_name %}
+                <cbc:FirstName>{{ driver.first_name }}</cbc:FirstName>
+{% endif %}
+{% if driver.last_name %}
+                <cbc:FamilyName>{{ driver.last_name }}</cbc:FamilyName>
+{% endif %}
+                <cbc:JobTitle>{% if loop.first %}Principal{% else %}Secundario{% endif %}</cbc:JobTitle>
+{% if driver.license_number %}
+                <cac:IdentityDocumentReference>
+                    <cbc:ID>{{ driver.license_number }}</cbc:ID>
+                </cac:IdentityDocumentReference>
+{% endif %}
+            </cac:DriverPerson>
+{% endfor %}
+        </cac:ShipmentStage>
+        <cac:Delivery>
+{% if destination.ubigeo or destination.address or destination.establishment_code %}
+            <cac:DeliveryAddress>
+{% with place = destination, indent = "                " %}
+{% include "shared/address.xml" %}
+{% endwith %}
+            </cac:DeliveryAddress>
+{% endif %}
+            <cac:Despatch>
+                <cac:DespatchAddress>
+{% with place = origin, indent = "                    " %}
+{% include "shared/address.xml" %}
+{% endwith %}
+                </cac:DespatchAddress>
+{% if issuer.authorization_number %}
+                <cac:DespatchParty>
+                    <cac:AgentParty>
+                        <cac:PartyLegalEntity>
+                            {{ authorization("CompanyID", issuer.authorization_number, issuer.authorization_entity) }}
+                        </cac:PartyLegalEntity>
+                    </cac:AgentParty>
+                </cac:DespatchParty>
+{% endif %}
+            </cac:Despatch>
+        </cac:Delivery>
+{% if vehicles or containers %}
+        <cac:TransportHandlingUnit>
+{% if vehicles %}
+{% set main = vehicles[0] %}
+            <cac:TransportEquipment>
+                <cbc:ID>{{ main.plate }}</cbc:ID>
+{% if main.registration_certificate %}
+                <cac:ApplicableTransportMeans>
+                    <cbc:RegistrationNationalityID>{{ main.registration_certificate }}</cbc:RegistrationNationalityID>
+                </cac:ApplicableTransportMeans>
+{% endif %}
+{% for vehicle in vehicles[1:] %}
+                <cac:AttachedTransportEquipment>
+                    <cbc:ID>{{ vehicle.plate }}</cbc:ID>
+{% if vehicle.registration_certificate %}
+                    <cac:ApplicableTransportMeans>
+                        <cbc:RegistrationNationalityID>{{ vehicle.registration_certificate }}</cbc:RegistrationNationalityID>
+                    </cac:ApplicableTransportMeans>
+{% endif %}
+{% if vehicle.authorization_number %}
+                    <cac:ShipmentDocumentReference>
+                        {{ authorization("ID", vehicle.authorization_number, vehicle.authorization_entity) }}
+                    </cac:ShipmentDocumentReference>
+{% endif %}
+                </cac:AttachedTransportEquipment>
+{% endfor %}
+{% if main.authorization_number %}
+                <cac:ShipmentDocumentReference>
+                    {{ authorization("ID", main.authorization_number, main.authorization_entity) }}
+                </cac:ShipmentDocumentReference>
+{% endif %}
+            </cac:TransportEquipment>
+{% endif %}
+{% for container in containers %}
+            <cac:Package>
+                <cbc:ID>{{ container.number }}</cbc:ID>
+{% if container.seal %}
+                <cbc:TraceID>{{ container.seal }}</cbc:TraceID>
+{% endif %}
+            </cac:Package>
+{% endfor %}
+        </cac:TransportHandlingUnit>
+{% endif %}
+{% if port and port.code %}
+        <cac:FirstArrivalPortLocation>
+{% if port.type == "2" %}
+            <cbc:ID schemeAgencyName="PE:SUNAT" schemeName="Aeropuertos" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo64">{{ port.code }}</cbc:ID>
+{% else %}
+            <cbc:ID schemeAgencyName="PE:SUNAT" schemeName="Puertos" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo63">{{ port.code }}</cbc:ID>
+{% endif %}
+            <cbc:LocationTypeCode>{{ port.type }}</cbc:LocationTypeCode>
+            <cbc:Name>{{ port.name }}</cbc:Name>
+        </cac:FirstArrivalPortLocation>
+{% endif %}
+    </cac:Shipment>
+{% include "shared/items.xml" %}
+</DespatchAdvice>

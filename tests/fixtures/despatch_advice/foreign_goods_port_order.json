@@ -1,0 +1,55 @@
+{
+    "type": "sender",
+    "series": "T001",
+    "number": 1,
+    "issue_date": "2026-12-20",
+    "issue_time": "10:30:00",
+    "note": "Deliver to the warehouse gate",
+    "recipient": {
+        "document_type": "6",
+        "document_number": "20600000005",
+        "name": "Customer Company S.A.C."
+    },
+    "transfer": {
+        "reason_code": "19",
+        "transport_mode": "02",
+        "start_date": "2026-12-20"
+    },
+    "origin": {
+        "ubigeo": "070101",
+        "address": "Terminal Portuario del Callao"
+    },
+    "destination": {
+        "ubigeo": "150131",
+        "address": "Jr. Destination 456, San Isidro",
+        "establishment_code": "0002",
+        "establishment_ruc": "20600000005"
+    },
+    "vehicles": [
+        {
+            "plate": "ABC123"
+        }
+    ],
+    "drivers": [
+        {
+            "document_type": "1",
+            "document_number": "12345678",
+            "first_name": "Juan",
+            "last_name": "Pérez",
+            "license_number": "Q12345678"
+        }
+    ],
+    "items": [],
+    "related_documents": [
+        {
+            "type": "92",
+            "series_number": "20261234567",
+            "issuer_ruc": "20500000008"
+        }
+    ],
+    "port": {
+        "type": "1",
+        "code": "CLL",
+        "name": "Callao"
+    }
+}
