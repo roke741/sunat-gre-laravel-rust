@@ -69,3 +69,25 @@ pub fn assert_xsd_valid(xml: &str) {
         String::from_utf8_lossy(&output.stderr)
     );
 }
+
+pub fn read_fixture(path: &str) -> Vec<u8> {
+    let path = format!("{}/tests/fixtures/{path}", env!("CARGO_MANIFEST_DIR"));
+    std::fs::read(&path).unwrap_or_else(|e| panic!("{path}: {e}"))
+}
+
+/// Verifies with bergshamra, an XMLDSig implementation independent of ours,
+/// trusting only the key read from the test PKCS#12 file.
+pub fn verify_independently(xml: &str) -> Result<(), String> {
+    use bergshamra::{DsigContext, KeysManager};
+
+    let key =
+        bergshamra::keys::loader::load_pkcs12(&read_fixture("certs/test.pfx"), "test").map_err(|e| e.to_string())?;
+    let mut keys = KeysManager::new();
+    keys.add_key(key);
+    let context = DsigContext::new(keys);
+    match bergshamra::verify(&context, xml) {
+        Ok(result) if result.is_valid() => Ok(()),
+        Ok(result) => Err(format!("{result:?}")),
+        Err(e) => Err(e.to_string()),
+    }
+}

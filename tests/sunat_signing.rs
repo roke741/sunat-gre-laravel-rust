@@ -1,14 +1,10 @@
 mod support;
 
 use app::sunat::signing::{Certificate, SigningError, canonicalize, sign};
-use bergshamra::{DsigContext, KeysManager};
-use support::assert_xsd_valid;
-
-const FIXTURES: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures");
+use support::{assert_xsd_valid, read_fixture, verify_independently};
 
 fn read(path: &str) -> Vec<u8> {
-    let path = format!("{FIXTURES}/{path}");
-    std::fs::read(&path).unwrap_or_else(|e| panic!("{path}: {e}"))
+    read_fixture(path)
 }
 
 fn golden(name: &str) -> String {
@@ -21,20 +17,6 @@ fn certificate(name: &str) -> Result<Certificate, SigningError> {
 
 fn test_certificate() -> Certificate {
     certificate("test").unwrap()
-}
-
-/// Verifies with bergshamra, an XMLDSig implementation independent of ours,
-/// trusting only the key read from the test PKCS#12 file.
-fn verify_independently(xml: &str) -> Result<(), String> {
-    let key = bergshamra::keys::loader::load_pkcs12(&read("certs/test.pfx"), "test").map_err(|e| e.to_string())?;
-    let mut keys = KeysManager::new();
-    keys.add_key(key);
-    let context = DsigContext::new(keys);
-    match bergshamra::verify(&context, xml) {
-        Ok(result) if result.is_valid() => Ok(()),
-        Ok(result) => Err(format!("{result:?}")),
-        Err(e) => Err(e.to_string()),
-    }
 }
 
 fn between<'a>(text: &'a str, start: &str, end: &str) -> &'a str {
