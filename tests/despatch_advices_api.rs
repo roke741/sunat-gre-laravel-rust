@@ -359,6 +359,26 @@ async fn repeat_starts_a_document_that_was_never_sent(app: Application) -> larav
     Ok(())
 }
 
+/// A retry made while the previous run was still ending starts nothing.
+#[laravel::test]
+async fn repeat_resumes_a_sent_document(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    let mut advice = issued("private_sale").await;
+    update!(advice {
+        status: DespatchAdviceStatus::Sent,
+        sunat_ticket: "ticket-1"
+    })
+    .await?;
+
+    let response = app.post(URL).token(API_KEY).json(fixture_json("private_sale")).await;
+
+    response.assert_ok().assert_json(json!({ "status": "sent" }));
+    workflows.assert_started_times::<IssueDespatchAdvice>(1);
+    Ok(())
+}
+
 #[laravel::test]
 async fn conflict_returns_409(app: Application) -> laravel::Result<()> {
     let _disk = storage::fake("local")?;

@@ -13,9 +13,9 @@ pub async fn store(Json(input): Json<Value>) -> laravel::Result<Response> {
             Ok((StatusCode::ACCEPTED, Json(body(&advice))).into_response())
         }
         Ok(IssueOutcome::Existing(advice)) => {
-            // Still signed: its workflow is active (and this is a no-op) or
-            // the first request died before starting it.
-            if advice.status == DespatchAdviceStatus::Signed {
+            // Still pending: its workflow is active (and this is a no-op) or
+            // a request died, or raced the previous run, before starting it.
+            if matches!(advice.status, DespatchAdviceStatus::Signed | DespatchAdviceStatus::Sent) {
                 start_issue_workflow(advice.id).await?;
             }
             Ok(Json(body(&advice)).into_response())
