@@ -116,6 +116,88 @@ async fn same_input_returns_existing_after_the_date_window(app: Application) -> 
     Ok(())
 }
 
+/// The connection can drop right after the insert, before the XML is written.
+#[laravel::test]
+async fn repeating_the_input_restores_a_missing_xml(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    let input = fixture_json("private_sale");
+    let mut advice = created(issue(input.clone()).await.unwrap());
+    let original = disk.get(XML_PATH).await?;
+
+    for status in [DespatchAdviceStatus::Signed, DespatchAdviceStatus::Failed] {
+        update!(advice { status }).await?;
+        disk.delete(XML_PATH).await?;
+
+        let repeated = existing(issue(input.clone()).await.unwrap());
+
+        assert_eq!(repeated.id, advice.id);
+        assert_eq!(repeated.status, status);
+        assert_eq!(disk.get(XML_PATH).await?, original);
+    }
+    Ok(())
+}
+
+#[laravel::test]
+async fn a_missing_xml_is_not_restored_once_sent(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    let input = fixture_json("private_sale");
+    let mut advice = created(issue(input.clone()).await.unwrap());
+    disk.delete(XML_PATH).await?;
+
+    for (status, ticket) in [
+        (DespatchAdviceStatus::Sent, Some("ticket-1".to_string())),
+        (DespatchAdviceStatus::Failed, Some("ticket-1".to_string())),
+        (DespatchAdviceStatus::Accepted, None),
+    ] {
+        update!(advice {
+            status,
+            sunat_ticket: ticket
+        })
+        .await?;
+
+        existing(issue(input.clone()).await.unwrap());
+
+        disk.assert_missing(XML_PATH).await;
+    }
+    Ok(())
+}
+
+/// The company data may have changed since: that would be another document.
+#[laravel::test]
+async fn a_missing_xml_is_not_replaced_by_a_different_one(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    let input = fixture_json("private_sale");
+    let mut advice = created(issue(input.clone()).await.unwrap());
+    disk.delete(XML_PATH).await?;
+    update!(advice {
+        digest_value: "another digest"
+    })
+    .await?;
+
+    existing(issue(input).await.unwrap());
+
+    disk.assert_missing(XML_PATH).await;
+    Ok(())
+}
+
+#[laravel::test]
+async fn a_missing_xml_is_not_restored_after_the_date_window(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    let input = fixture_json("private_sale");
+    created(issue(input.clone()).await.unwrap());
+    disk.delete(XML_PATH).await?;
+    travel_to(&app, "2027-02-20T17:00:00Z");
+
+    existing(issue(input).await.unwrap());
+
+    disk.assert_missing(XML_PATH).await;
+    Ok(())
+}
+
 #[laravel::test]
 async fn different_input_same_number_conflicts(app: Application) -> laravel::Result<()> {
     let disk = storage::fake("local")?;

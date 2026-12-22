@@ -128,8 +128,8 @@ Repeat until `status` is final. SUNAT usually answers quickly; the API checks ev
   once. If the same code comes back, retrying will not help: correct the cause and
   issue it with the next number. This API does not accept corrected data under a number
   it already stored.
-- **The signed XML is missing:** nothing was sent. Retry once; if it is still missing,
-  issue it with a new number.
+- **The signed XML is missing:** nothing was sent. Send the same request again, which
+  restores the file, then retry. If it is still missing, issue it with a new number.
 
 ```sh
 curl -sS -X POST http://localhost:8000/api/despatch-advices/ID/retry -H "Authorization: Bearer $API_KEY"

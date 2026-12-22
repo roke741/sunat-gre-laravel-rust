@@ -452,6 +452,7 @@ async fn missing_signed_xml_ends_in_failed(app: Application) -> laravel::Result<
     assert_eq!(advice.status, DespatchAdviceStatus::Failed);
     let error = advice.error.unwrap();
     assert!(error.contains("signed XML is missing"), "{error}");
+    assert!(error.contains("Send the same request again"), "{error}");
     http.assert_nothing_sent();
     Ok(())
 }

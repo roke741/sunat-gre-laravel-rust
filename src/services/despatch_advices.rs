@@ -65,6 +65,18 @@ pub fn build_signed(input: &Value) -> Result<(PreparedDocument, SignedXml), Issu
 /// Signs and stores a document, without sending it. Repeating an input
 /// returns its record; reusing its number for another input is a conflict.
 pub async fn issue(input: Value) -> Result<IssueOutcome, IssueError> {
+    let outcome = find_or_create(input).await?;
+    if let IssueOutcome::Existing(advice) = &outcome {
+        // The record is valid either way; without its XML the send flow
+        // reports the problem.
+        if let Err(error) = restore_missing_xml(advice).await {
+            tracing::warn!("could not restore the XML of despatch advice {}: {error}", advice.id);
+        }
+    }
+    Ok(outcome)
+}
+
+async fn find_or_create(input: Value) -> Result<IssueOutcome, IssueError> {
     let input_hash = hash(&input);
     // Before validating: a client may repeat a request after the issue date
     // window closed, and must still get its record.
@@ -116,6 +128,28 @@ pub async fn issue(input: Value) -> Result<IssueOutcome, IssueError> {
             }
         },
     }
+}
+
+/// Writes the XML again when the request that created the record died, or lost
+/// its database connection, before writing it. Only for a document SUNAT never
+/// got, and only if it comes out identical.
+async fn restore_missing_xml(advice: &DespatchAdvice) -> Result<(), IssueError> {
+    let never_sent = advice.sunat_ticket.is_none()
+        && matches!(
+            advice.status,
+            DespatchAdviceStatus::Signed | DespatchAdviceStatus::Failed
+        );
+    let path = &advice.signed_xml_path;
+    let disk = storage::disk("local").map_err(internal)?;
+    if !never_sent || disk.exists(path).await.map_err(internal)? {
+        return Ok(());
+    }
+
+    let (_, signed) = build_signed(&advice.input)?;
+    if signed.digest_value != advice.digest_value {
+        return Err(internal("it would differ from the original"));
+    }
+    store(path, &signed.xml).await.map_err(internal)
 }
 
 async fn store(path: &str, xml: &str) -> laravel::Result<()> {
