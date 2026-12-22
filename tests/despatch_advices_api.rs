@@ -575,6 +575,7 @@ async fn retry_only_when_failed(app: Application) -> laravel::Result<()> {
 
     update!(advice {
         status: Failed,
+        sunat_response_code: "0109",
         error: "SUNAT is unavailable"
     })
     .await?;
