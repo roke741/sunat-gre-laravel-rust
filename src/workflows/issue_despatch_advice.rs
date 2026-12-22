@@ -103,7 +103,7 @@ impl IssueDespatchAdvice {
                 if workflow::current_step().attempt() < SEND_TRIES {
                     return Err(error);
                 }
-                self.fail(None, "The signed XML is missing, so nothing was sent to SUNAT. Retry once; if it is still missing, issue the document again with a new number.".into())
+                self.fail(None, "The signed XML is missing, so nothing was sent to SUNAT. Send the same request again to restore it, then retry; if it is still missing, issue the document with a new number.".into())
                     .await?;
                 return Ok(Progress::Finished);
             }
