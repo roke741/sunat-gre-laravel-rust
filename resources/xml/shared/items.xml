@@ -1,0 +1,47 @@
+{% for item in items %}
+    <cac:DespatchLine>
+        <cbc:ID>{{ loop.index }}</cbc:ID>
+{% if item.quantity %}
+        <cbc:DeliveredQuantity{% if item.unit_code %} unitCode="{{ item.unit_code }}"{% endif %}>{{ item.quantity }}</cbc:DeliveredQuantity>
+{% endif %}
+        <cac:OrderLineReference>
+            <cbc:LineID>{{ loop.index }}</cbc:LineID>
+        </cac:OrderLineReference>
+        <cac:Item>
+{% if item.description %}
+            <cbc:Description>{{ item.description }}</cbc:Description>
+{% endif %}
+{% if item.code %}
+            <cac:SellersItemIdentification>
+                <cbc:ID>{{ item.code }}</cbc:ID>
+            </cac:SellersItemIdentification>
+{% endif %}
+{% if item.gtin %}
+            <cac:StandardItemIdentification>
+                <cbc:ID schemeID="{{ item.gtin_scheme }}">{{ item.gtin }}</cbc:ID>
+            </cac:StandardItemIdentification>
+{% endif %}
+{% if item.sunat_product_code %}
+            <cac:CommodityClassification>
+                <cbc:ItemClassificationCode listID="UNSPSC" listAgencyName="GS1 US" listName="Item Classification">{{ item.sunat_product_code }}</cbc:ItemClassificationCode>
+            </cac:CommodityClassification>
+{% endif %}
+{% for property in item.properties %}
+            <cac:AdditionalItemProperty>
+                <cbc:Name>{{ property.name }}</cbc:Name>
+                <cbc:NameCode listAgencyName="PE:SUNAT" listName="Propiedad del item" listURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo55">{{ property.code }}</cbc:NameCode>
+                <cbc:Value>{{ property.value }}</cbc:Value>
+            </cac:AdditionalItemProperty>
+{% endfor %}
+        </cac:Item>
+    </cac:DespatchLine>
+{% else %}
+{# A port delivery order (reason 19, type 92) carries no goods, but the XSD needs one line (ERR-3629, ERR-3630). #}
+    <cac:DespatchLine>
+        <cbc:ID>1</cbc:ID>
+        <cac:OrderLineReference>
+            <cbc:LineID>1</cbc:LineID>
+        </cac:OrderLineReference>
+        <cac:Item/>
+    </cac:DespatchLine>
+{% endfor %}

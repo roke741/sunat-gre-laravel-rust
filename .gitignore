@@ -24,3 +24,4 @@ Thumbs.db
 *.pfx
 *.p12
 !/tests/fixtures/certs/*.pfx
+/tests/fixtures/despatch_advice/*.actual.xml

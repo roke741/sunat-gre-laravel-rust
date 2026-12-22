@@ -1,0 +1,16 @@
+{# A party identified by a catalog 06 document, at the depth of cac:Party. #}
+{% macro party(p) %}
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="{{ p.document_type }}" schemeName="Documento de Identidad" schemeAgencyName="PE:SUNAT" schemeURI="urn:pe:gob:sunat:cpe:see:gem:catalogos:catalogo06">{{ p.document_number }}</cbc:ID>
+            </cac:PartyIdentification>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>{{ p.name }}</cbc:RegistrationName>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+{%- endmacro %}
+
+{# A special authorization number with its catalog D-37 issuing entity. #}
+{% macro authorization(tag, number, entity) -%}
+<cbc:{{ tag }} schemeID="{{ entity }}" schemeName="Entidad Autorizadora" schemeAgencyName="PE:SUNAT">{{ number }}</cbc:{{ tag }}>
+{%- endmacro %}

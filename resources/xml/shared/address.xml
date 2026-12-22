@@ -1,0 +1,22 @@
+{# The children of a cac:Address for `place` (an origin or destination), each line prefixed with `indent`. #}
+{% if place.ubigeo %}
+{{ indent }}<cbc:ID schemeAgencyName="PE:INEI" schemeName="Ubigeos">{{ place.ubigeo }}</cbc:ID>
+{% endif %}
+{% if place.establishment_code %}
+{{ indent }}<cbc:AddressTypeCode listID="{{ place.establishment_ruc }}" listAgencyName="PE:SUNAT" listName="Establecimientos anexos">{{ place.establishment_code }}</cbc:AddressTypeCode>
+{% endif %}
+{% if place.address %}
+{{ indent }}<cac:AddressLine>
+{{ indent }}    <cbc:Line>{{ place.address }}</cbc:Line>
+{{ indent }}</cac:AddressLine>
+{% endif %}
+{% if place.latitude or place.longitude %}
+{{ indent }}<cac:LocationCoordinate>
+{% if place.latitude %}
+{{ indent }}    <cbc:LatitudeDegreesMeasure unitCode="DD">{{ place.latitude }}</cbc:LatitudeDegreesMeasure>
+{% endif %}
+{% if place.longitude %}
+{{ indent }}    <cbc:LongitudeDegreesMeasure unitCode="DD">{{ place.longitude }}</cbc:LongitudeDegreesMeasure>
+{% endif %}
+{{ indent }}</cac:LocationCoordinate>
+{% endif %}
