@@ -5,7 +5,7 @@ Electrónica*, GRE) through SUNAT's REST API, for a single company. It is built 
 [Laravel for Rust](https://laravel.com/rust/docs).
 
 > **Experimental.** No document issued with it has been sent to SUNAT yet, and SUNAT
-> has no test environment for GRE. Laravel for Rust itself is at 0.4; this project
+> has no test environment for GRE. Laravel for Rust itself is at 0.5; this project
 > will be called stable when the framework reaches 1.0.
 
 ## What it does
