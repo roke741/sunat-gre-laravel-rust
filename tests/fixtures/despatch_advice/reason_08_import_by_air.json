@@ -1,62 +1,62 @@
 {
-  "type": "sender",
-  "series": "T001",
-  "number": 1,
-  "issue_date": "2026-12-20",
-  "issue_time": "10:30:00",
-  "note": "Deliver to the warehouse gate",
-  "recipient": {
-    "document_type": "6",
-    "document_number": "20123456786",
-    "name": "Test Issuer S.A.C."
-  },
-  "transfer": {
-    "reason_code": "08",
-    "transport_mode": "02",
-    "start_date": "2026-12-20",
-    "gross_weight": "12.500",
-    "weight_unit": "KGM",
-    "package_count": 4
-  },
-  "origin": {
-    "ubigeo": "070101",
-    "address": "Terminal de carga del aeropuerto Jorge Chávez"
-  },
-  "destination": {
-    "ubigeo": "150131",
-    "address": "Jr. Destination 456, San Isidro"
-  },
-  "vehicles": [
-    {
-      "plate": "ABC123"
+    "type": "sender",
+    "series": "T001",
+    "number": 1,
+    "issue_date": "2026-12-20",
+    "issue_time": "10:30:00",
+    "note": "Deliver to the warehouse gate",
+    "recipient": {
+        "document_type": "6",
+        "document_number": "20123456786",
+        "name": "Test Issuer S.A.C."
+    },
+    "transfer": {
+        "reason_code": "08",
+        "transport_mode": "02",
+        "start_date": "2026-12-20",
+        "gross_weight": "12.500",
+        "weight_unit": "KGM",
+        "package_count": 4
+    },
+    "origin": {
+        "ubigeo": "070101",
+        "address": "Terminal de carga del aeropuerto Jorge Chávez"
+    },
+    "destination": {
+        "ubigeo": "150131",
+        "address": "Jr. Destination 456, San Isidro"
+    },
+    "vehicles": [
+        {
+            "plate": "ABC123"
+        }
+    ],
+    "drivers": [
+        {
+            "document_type": "1",
+            "document_number": "12345678",
+            "first_name": "Juan",
+            "last_name": "Pérez",
+            "license_number": "Q12345678"
+        }
+    ],
+    "items": [
+        {
+            "code": "SRV-1",
+            "description": "Rack servers",
+            "quantity": 4,
+            "unit_code": "U"
+        }
+    ],
+    "related_documents": [
+        {
+            "type": "50",
+            "series_number": "235-2026-10-4567"
+        }
+    ],
+    "port": {
+        "type": "2",
+        "code": "LIM",
+        "name": "Internacional Jorge Chávez"
     }
-  ],
-  "drivers": [
-    {
-      "document_type": "1",
-      "document_number": "12345678",
-      "first_name": "Juan",
-      "last_name": "Pérez",
-      "license_number": "Q12345678"
-    }
-  ],
-  "items": [
-    {
-      "code": "SRV-1",
-      "description": "Rack servers",
-      "quantity": 4,
-      "unit_code": "U"
-    }
-  ],
-  "related_documents": [
-    {
-      "type": "50",
-      "series_number": "235-2026-10-4567"
-    }
-  ],
-  "port": {
-    "type": "2",
-    "code": "LIM",
-    "name": "Internacional Jorge Chávez"
-  }
 }

@@ -1,56 +1,56 @@
 {
-  "type": "sender",
-  "series": "T001",
-  "number": 1,
-  "issue_date": "2026-12-20",
-  "issue_time": "10:30:00",
-  "note": "Deliver to the warehouse gate",
-  "recipient": {
-    "document_type": "6",
-    "document_number": "20600000005",
-    "name": "Customer Company S.A.C."
-  },
-  "transfer": {
-    "reason_code": "01",
-    "transport_mode": "01",
-    "gross_weight": "12.500",
-    "weight_unit": "KGM",
-    "package_count": 2,
-    "carrier_handover_date": "2026-12-20"
-  },
-  "origin": {
-    "ubigeo": "150101",
-    "address": "Av. Example 123, Lima"
-  },
-  "destination": {
-    "ubigeo": "150131",
-    "address": "Jr. Destination 456, San Isidro"
-  },
-  "items": [
-    {
-      "code": "SKU-1",
-      "description": "Laptop 14 inch",
-      "quantity": "2",
-      "unit_code": "NIU"
+    "type": "sender",
+    "series": "T001",
+    "number": 1,
+    "issue_date": "2026-12-20",
+    "issue_time": "10:30:00",
+    "note": "Deliver to the warehouse gate",
+    "recipient": {
+        "document_type": "6",
+        "document_number": "20600000005",
+        "name": "Customer Company S.A.C."
     },
-    {
-      "code": "SKU-2",
-      "description": "USB mouse",
-      "quantity": 5,
-      "unit_code": "NIU"
+    "transfer": {
+        "reason_code": "01",
+        "transport_mode": "01",
+        "gross_weight": "12.500",
+        "weight_unit": "KGM",
+        "package_count": 2,
+        "carrier_handover_date": "2026-12-20"
+    },
+    "origin": {
+        "ubigeo": "150101",
+        "address": "Av. Example 123, Lima"
+    },
+    "destination": {
+        "ubigeo": "150131",
+        "address": "Jr. Destination 456, San Isidro"
+    },
+    "items": [
+        {
+            "code": "SKU-1",
+            "description": "Laptop 14 inch",
+            "quantity": "2",
+            "unit_code": "NIU"
+        },
+        {
+            "code": "SKU-2",
+            "description": "USB mouse",
+            "quantity": 5,
+            "unit_code": "NIU"
+        }
+    ],
+    "related_documents": [
+        {
+            "type": "01",
+            "series_number": "F001-123",
+            "issuer_ruc": "20123456786"
+        }
+    ],
+    "carrier": {
+        "document_type": "6",
+        "document_number": "20500000008",
+        "name": "Fast Cargo S.A.C.",
+        "mtc_registration": "MTC1234567"
     }
-  ],
-  "related_documents": [
-    {
-      "type": "01",
-      "series_number": "F001-123",
-      "issuer_ruc": "20123456786"
-    }
-  ],
-  "carrier": {
-    "document_type": "6",
-    "document_number": "20500000008",
-    "name": "Fast Cargo S.A.C.",
-    "mtc_registration": "MTC1234567"
-  }
 }
