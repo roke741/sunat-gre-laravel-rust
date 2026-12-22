@@ -116,12 +116,20 @@ Repeat until `status` is final. SUNAT usually answers quickly; the API checks ev
 **When it is `failed`:**
 
 - **SUNAT unavailable, or still processing the ticket:** wait and retry. A document
-  that already has a ticket is not sent again, only checked.
+  that already has a ticket is not sent again, only checked. Without a ticket, retry
+  the same day or the next: SUNAT rejects issue dates more than one day old. After
+  that, issue it with a new number and date.
 - **Credentials rejected:** correct `.env`, restart, and retry.
 - **`1033`, already registered:** SUNAT already has that series and number. Look it
   up in SOL first. If it is this same document, it was received and there is nothing
   to resend. If it is another one, issue yours with a free number.
-- **The signed XML is missing:** nothing was sent. Issue it with a new number.
+- **`SUNAT refused the request` or `did not process ticket`, with another code:**
+  SUNAT did not judge the document. Check in SOL that it is not registered, then retry
+  once. If the same code comes back, retrying will not help: correct the cause and
+  issue it with the next number. This API does not accept corrected data under a number
+  it already stored.
+- **The signed XML is missing:** nothing was sent. Retry once; if it is still missing,
+  issue it with a new number.
 
 ```sh
 curl -sS -X POST http://localhost:8000/api/despatch-advices/ID/retry -H "Authorization: Bearer $API_KEY"

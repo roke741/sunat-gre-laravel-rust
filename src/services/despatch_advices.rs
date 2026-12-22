@@ -8,7 +8,7 @@ use sha2::{Digest, Sha256};
 
 use crate::config::sunat::Sunat;
 use crate::models::{DespatchAdvice, DespatchAdviceStatus};
-use crate::sunat::documents::{Issuer, KNOWN_UNSUPPORTED, PreparedDocument, ValidationErrors, find};
+use crate::sunat::documents::{Issuer, KNOWN_UNSUPPORTED, PreparedDocument, ValidationErrors, check_characters, find};
 use crate::sunat::packaging::file_name;
 use crate::sunat::signing::{Certificate, SignedXml, SigningError, sign};
 use crate::sunat::xml::XmlRenderer;
@@ -45,6 +45,7 @@ pub fn build_signed(input: &Value) -> Result<(PreparedDocument, SignedXml), Issu
             invalid_type("The type is not valid.")
         }
     })?;
+    check_characters(input).map_err(IssueError::Validation)?;
     let issuer = Issuer {
         ruc: sunat.ruc.clone(),
         name: sunat.company_name.clone(),

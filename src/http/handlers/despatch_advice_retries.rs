@@ -15,7 +15,7 @@ pub async fn store(mut advice: DespatchAdvice) -> laravel::Result<Response> {
     let restarted = update!(
         DespatchAdvice::query()
             .filter(DespatchAdvice::id.eq(advice.id) & DespatchAdvice::status.eq(DespatchAdviceStatus::Failed))
-        { status, error: None::<String> }
+        { status, sunat_response_code: None::<String>, error: None::<String> }
     )
     .await?;
     if restarted == 0 {

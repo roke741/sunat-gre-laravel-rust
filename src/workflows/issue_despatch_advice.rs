@@ -9,7 +9,7 @@ use laravel::model::update;
 use laravel::queue::Queueable;
 use laravel::storage;
 use laravel::time::ToSpan;
-use laravel::workflow::{Run, StepFailed, workflow};
+use laravel::workflow::{self, Run, StepFailed, workflow};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
@@ -25,6 +25,7 @@ const CHECK_INTERVAL_SECONDS: i64 = 10;
 const STEP_TIMEOUT_SECONDS: i64 = 150;
 /// SUNAT's "this document was already registered".
 const ALREADY_REGISTERED: &str = "1033";
+const SEND_TRIES: u32 = 3;
 
 #[derive(Queueable)]
 pub struct IssueDespatchAdvice {
@@ -44,7 +45,7 @@ impl IssueDespatchAdvice {
     async fn handle(self, run: &Run) -> laravel::Result<()> {
         let sent = run
             .step("send", self.send())
-            .tries(3)
+            .tries(SEND_TRIES)
             .backoff([5.seconds(), 10.seconds()])
             .timeout(STEP_TIMEOUT_SECONDS.seconds())
             .await;
@@ -98,7 +99,11 @@ impl IssueDespatchAdvice {
         let xml = match storage::disk("local")?.get(path).await {
             Ok(xml) => xml,
             Err(error) if error.is::<storage::NotFound>() => {
-                self.fail(None, "The signed XML is missing, so nothing was sent to SUNAT. Issue the document again with a new number.".into())
+                // The request that created the record may still be writing it.
+                if workflow::current_step().attempt() < SEND_TRIES {
+                    return Err(error);
+                }
+                self.fail(None, "The signed XML is missing, so nothing was sent to SUNAT. Retry once; if it is still missing, issue the document again with a new number.".into())
                     .await?;
                 return Ok(Progress::Finished);
             }
@@ -129,62 +134,99 @@ impl IssueDespatchAdvice {
 
         match check_ticket(&ticket).await {
             Ok(TicketStatus::InProcess) => return Ok(Progress::Waiting),
-            Ok(TicketStatus::Accepted { cdr_zip }) => self.save_cdr(advice, parse_cdr_zip(&cdr_zip)?).await?,
-            Ok(TicketStatus::Rejected { code, .. }) if code == ALREADY_REGISTERED => {
-                self.fail(Some(code), already_registered()).await?;
+            Ok(TicketStatus::Accepted { cdr_zip }) => {
+                let cdr = parse_cdr_zip(&cdr_zip)?;
+                let (code, message) = (cdr.response_code.clone(), cdr.description.clone());
+                // The CDR is SUNAT's signed answer, so its code decides.
+                match verdict(&code) {
+                    Verdict::Accepted if code == "0" && cdr.notes.is_empty() => {
+                        self.conclude(advice, DespatchAdviceStatus::Accepted, code, message, Some(cdr))
+                            .await?;
+                    }
+                    Verdict::Accepted => {
+                        self.conclude(
+                            advice,
+                            DespatchAdviceStatus::AcceptedWithNotes,
+                            code,
+                            message,
+                            Some(cdr),
+                        )
+                        .await?;
+                    }
+                    Verdict::Rejected => {
+                        self.conclude(advice, DespatchAdviceStatus::Rejected, code, message, Some(cdr))
+                            .await?;
+                    }
+                    Verdict::NotProcessed => self.not_processed(advice, &code, &message).await?,
+                }
             }
             Ok(TicketStatus::Rejected { cdr_zip, code, message }) => {
-                self.reject(advice, cdr_zip, code, message).await?;
+                // An unreadable CDR does not undo a rejection.
+                let cdr = cdr_zip.and_then(|zip| {
+                    parse_cdr_zip(&zip)
+                        .inspect_err(|error| {
+                            tracing::warn!("unreadable CDR for despatch advice {}: {error}", advice.id);
+                        })
+                        .ok()
+                });
+                let (code, message) = match &cdr {
+                    Some(cdr) if verdict(&code) != Verdict::Rejected => {
+                        (cdr.response_code.clone(), cdr.description.clone())
+                    }
+                    _ => (code, message),
+                };
+                if verdict(&code) == Verdict::Rejected {
+                    self.conclude(advice, DespatchAdviceStatus::Rejected, code, message, cdr)
+                        .await?;
+                } else {
+                    self.not_processed(advice, &code, &message).await?;
+                }
             }
             Err(error) => return self.settle(error).await,
         }
         Ok(Progress::Finished)
     }
 
-    /// The CDR is SUNAT's signed answer, so its code decides, not the ticket's.
-    async fn save_cdr(&self, mut advice: DespatchAdvice, cdr: Cdr) -> laravel::Result<()> {
-        let status = match (cdr.response_code.as_str(), cdr.notes.is_empty()) {
-            ("0", true) => DespatchAdviceStatus::Accepted,
-            ("0", false) => DespatchAdviceStatus::AcceptedWithNotes,
-            _ => DespatchAdviceStatus::Rejected,
+    /// Saves SUNAT's final answer.
+    async fn conclude(
+        &self,
+        mut advice: DespatchAdvice,
+        status: DespatchAdviceStatus,
+        code: String,
+        description: String,
+        cdr: Option<Cdr>,
+    ) -> laravel::Result<()> {
+        let cdr_path = match &cdr {
+            Some(cdr) => Some(store_cdr(&advice, cdr).await?),
+            None => None,
         };
-        let path = store_cdr(&advice, &cdr).await?;
-        let notes = json!(cdr.notes);
+        let notes = json!(cdr.map(|cdr| cdr.notes).unwrap_or_default());
         update!(advice {
             status,
-            sunat_response_code: cdr.response_code,
-            sunat_description: cdr.description,
+            sunat_response_code: code,
+            sunat_description: description,
             sunat_notes: notes,
-            cdr_path: path,
+            cdr_path,
         })
         .await?;
         Ok(())
     }
 
-    async fn reject(
-        &self,
-        mut advice: DespatchAdvice,
-        cdr_zip: Option<Vec<u8>>,
-        code: String,
-        message: String,
-    ) -> laravel::Result<()> {
-        let mut cdr_path = None;
-        let mut notes = json!([]);
-        // An unreadable CDR does not undo the rejection.
-        match cdr_zip.map(|zip| parse_cdr_zip(&zip)) {
-            Some(Ok(cdr)) => {
-                cdr_path = Some(store_cdr(&advice, &cdr).await?);
-                notes = json!(cdr.notes);
-            }
-            Some(Err(error)) => tracing::warn!("unreadable CDR for despatch advice {}: {error}", advice.id),
-            None => {}
+    /// SUNAT finished the ticket without judging the document. The ticket would
+    /// answer the same forever, so it is dropped and a retry sends again. That
+    /// cannot register it twice: SUNAT answers 1033 to a repeated number.
+    async fn not_processed(&self, mut advice: DespatchAdvice, code: &str, message: &str) -> laravel::Result<()> {
+        if code == ALREADY_REGISTERED {
+            return self.fail(Some(code.into()), already_registered()).await;
         }
+        let ticket = advice.sunat_ticket.clone().unwrap_or_default();
         update!(advice {
-            status: DespatchAdviceStatus::Rejected,
+            status: DespatchAdviceStatus::Failed,
+            sunat_ticket: None::<String>,
             sunat_response_code: code,
-            sunat_description: message,
-            sunat_notes: notes,
-            cdr_path,
+            error: format!(
+                "SUNAT did not process ticket {ticket}: {code} {message}. Check the document in SUNAT, then retry; if the same code comes back, correct the data and use a new number."
+            ),
         })
         .await?;
         Ok(())
@@ -221,6 +263,24 @@ impl IssueDespatchAdvice {
         )
         .await?;
         Ok(())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Verdict {
+    Accepted,
+    Rejected,
+    /// A processing exception, or a code we do not know.
+    NotProcessed,
+}
+
+/// SUNAT's code ranges: 0 accepted, under 2000 processing exceptions, 2000 to
+/// 3999 rejections, and from 4000 observations on an accepted document.
+fn verdict(code: &str) -> Verdict {
+    match code.parse::<u32>() {
+        Ok(0 | 4000..) => Verdict::Accepted,
+        Ok(2000..=3999) => Verdict::Rejected,
+        _ => Verdict::NotProcessed,
     }
 }
 

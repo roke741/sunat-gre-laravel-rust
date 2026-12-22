@@ -257,6 +257,25 @@ async fn build_signed_has_no_side_effects(app: Application) -> laravel::Result<(
     Ok(())
 }
 
+/// XML 1.0 cannot carry these, not even escaped.
+#[laravel::test]
+async fn characters_xml_cannot_carry_are_rejected(app: Application) {
+    travel_to_fixture_day(&app);
+    for character in ['\u{0}', '\u{1}', '\u{1f}', '\u{fffe}'] {
+        let mut input = fixture_json("private_sale");
+        input["recipient"]["name"] = json!(format!("Customer{character}Company"));
+        input["items"][1]["description"] = json!(format!("Mouse{character}"));
+
+        match build_signed(&input) {
+            Err(IssueError::Validation(errors)) => {
+                let paths: Vec<_> = errors.0.keys().map(String::as_str).collect();
+                assert_eq!(paths, ["items[1].description", "recipient.name"]);
+            }
+            other => panic!("{character:?}: {other:?}"),
+        }
+    }
+}
+
 // HTTP API
 
 const API_KEY: &str = "test-api-key";
@@ -563,7 +582,7 @@ async fn retry_only_when_failed(app: Application) -> laravel::Result<()> {
         .token(API_KEY)
         .await
         .assert_status(202)
-        .assert_json(json!({ "status": "signed", "error": null }));
+        .assert_json(json!({ "status": "signed", "sunat": { "response_code": null }, "error": null }));
     workflows.assert_started_times::<IssueDespatchAdvice>(1);
 
     // Already restarted: a second click must not start it again.

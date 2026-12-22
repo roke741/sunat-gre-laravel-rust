@@ -6,7 +6,7 @@ pub mod despatch_advice;
 mod validation;
 
 pub use decimal::parse_decimal;
-pub use validation::ValidationErrors;
+pub use validation::{ValidationErrors, check_characters};
 
 use serde::de::DeserializeOwned;
 use serde_json::Value;

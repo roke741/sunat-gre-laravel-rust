@@ -1,38 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SUNAT GRE API in Laravel for Rust
 
-## About Laravel
+An API that issues Peruvian electronic despatch advices (*Guía de Remisión
+Electrónica*, GRE) through SUNAT's REST API, for a single company. It is built with
+[Laravel for Rust](https://laravel.com/rust/docs).
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+> **Experimental.** No document issued with it has been sent to SUNAT yet, and SUNAT
+> has no test environment for GRE. Laravel for Rust itself is at 0.4; this project
+> will be called stable when the framework reaches 1.0.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+## What it does
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+You send a JSON request. The API:
 
-## Learning Laravel
+1. validates it against SUNAT's published rules that can be checked offline;
+2. builds the UBL 2.1 XML and signs it with your certificate;
+3. sends it to SUNAT and follows the ticket, surviving restarts and outages;
+4. stores SUNAT's answer (the CDR) and reports a clear status.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+| | |
+|---|---|
+| Supported | GRE Remitente (type 09), all its transfer reasons and indicators |
+| Not yet | GRE Transportista (31) and other documents |
+| Out of scope | Printed copy (PDF, QR), several companies, assigning numbers: the series and number come in your request |
 
-## Contributing
+## Try it without SUNAT
 
-We welcome bug reports and feature ideas as [issues](https://github.com/laravel/rust/issues). This repository doesn't accept pull requests from outside contributors. Instead, once the Laravel team approves an issue, an agent makes the change and opens the pull request. To learn what makes a good issue and what happens after you open one, check out the [contribution guide](CONTRIBUTING.md).
+You need [Rust](https://rustup.rs), the Laravel for Rust CLI, Docker and `xmllint`
+(included in macOS; `libxml2-utils` on Debian and Ubuntu).
 
-## Code of Conduct
+```sh
+docker run -d --name gre-postgres -p 5432:5432 \
+  -e POSTGRES_USER=gre -e POSTGRES_PASSWORD=gre -e POSTGRES_DB=gre postgres:17
+cargo test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The tests use their own configuration, test certificates and a faked SUNAT.
 
-## Security Vulnerabilities
+To run the application, copy `.env.example` to `.env` and fill in `API_KEY` and the
+`SUNAT_*` variables. It does not start while one is missing. Then check a request
+without storing or sending anything:
 
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
+```sh
+laravel despatch-advice:preview request.json --out preview
+```
 
-## License
+To send a real document, follow [the live send runbook](docs/runbook-live-send.md).
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## API
+
+Every endpoint needs `Authorization: Bearer <API_KEY>`.
+
+| Endpoint | Result |
+|---|---|
+| `POST /api/despatch-advices` | `202` new document, `200` same request repeated, `409` number used by another request, `422` invalid data |
+| `GET /api/despatch-advices/{id}` | Status and SUNAT's answer |
+| `GET /api/despatch-advices/{id}/xml` | Signed XML |
+| `GET /api/despatch-advices/{id}/cdr` | CDR, once SUNAT has answered |
+| `POST /api/despatch-advices/{id}/retry` | Restarts a `failed` document |
+
+[`tests/fixtures/despatch_advice/`](tests/fixtures/despatch_advice) has a request for
+every supported case; start with `private_sale.json`.
+
+A document goes from `signed` to `sent`, and ends in one of these:
+
+| Status | Meaning |
+|---|---|
+| `accepted` | Accepted |
+| `accepted_with_notes` | Accepted, with observations |
+| `rejected` | SUNAT refused the document. Its number cannot be used again |
+| `failed` | A technical problem. SUNAT did not refuse it, and it can be retried |
+
+## How it is organized
+
+| Path | Contents |
+|---|---|
+| `src/sunat/` | Documents and rules, XML, signature, ZIP, CDR and SUNAT client |
+| `resources/xml/` | XML templates (MiniJinja) |
+| `src/services/`, `src/workflows/` | Issuing, sending and polling |
+| `src/http/`, `src/console/` | API and preview command |
+| `docs/sunat/` | SUNAT's rules and catalogs, mapped to fields and tests |
+
+The signature is checked in the tests with an independent implementation, and every
+sample document validates against the UBL 2.1 schema.
+
+## Credits and license
+
+[xhandler-rust](https://github.com/project-openubl/xhandler-rust) and
+[cpeforge](https://github.com/alvarez25leo/cpeforge) were valuable references.
+
+MIT. See [LICENSE](LICENSE). The application skeleton comes from Laravel for Rust, also
+MIT ([LICENSE.md](LICENSE.md)). This project is not affiliated with SUNAT or Laravel.

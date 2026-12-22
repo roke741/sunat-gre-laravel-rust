@@ -414,6 +414,27 @@ async fn refused_send_ends_in_failed_with_the_code(app: Application) -> laravel:
     Ok(())
 }
 
+/// A second identical request can start the workflow while the first one is
+/// still writing the file.
+#[laravel::test]
+async fn waits_for_a_signed_xml_still_being_written(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    let _http = client::fake().with(TOKEN_URL, token()).with(SEND_URL, ticket());
+    let mut advice = signed(&app).await;
+    let xml = disk.get(&advice.signed_xml_path).await?;
+    disk.delete(&advice.signed_xml_path).await?;
+
+    let run = app.workflow(workflow_for(&advice)).await;
+    run.assert_retrying("send");
+    disk.put(&advice.signed_xml_path, &xml[..]).await?;
+    app.travel(5.seconds());
+    run.advance().await;
+
+    advice.refresh().await?;
+    assert_eq!(advice.status, DespatchAdviceStatus::Sent);
+    Ok(())
+}
+
 #[laravel::test]
 async fn missing_signed_xml_ends_in_failed(app: Application) -> laravel::Result<()> {
     let disk = storage::fake("local")?;
@@ -421,12 +442,103 @@ async fn missing_signed_xml_ends_in_failed(app: Application) -> laravel::Result<
     let mut advice = signed(&app).await;
     disk.delete(&advice.signed_xml_path).await?;
 
-    app.workflow(workflow_for(&advice)).await.assert_completed();
+    let run = app.workflow(workflow_for(&advice)).await;
+    for seconds in [5, 10] {
+        app.travel(seconds.seconds());
+        run.advance().await;
+    }
 
     advice.refresh().await?;
     assert_eq!(advice.status, DespatchAdviceStatus::Failed);
-    assert!(advice.error.unwrap().contains("signed XML is missing"));
+    let error = advice.error.unwrap();
+    assert!(error.contains("signed XML is missing"), "{error}");
     http.assert_nothing_sent();
+    Ok(())
+}
+
+fn cdr_with_code(code: &str) -> String {
+    let xml = String::from_utf8(read_fixture("cdr/rejected.xml")).unwrap();
+    package(
+        "R-20123456786-09-T001-1",
+        xml.replace(">2335<", &format!(">{code}<")).as_bytes(),
+    )
+    .unwrap()
+    .zip_base64
+}
+
+/// Runs one document whose only ticket answer is `answer`.
+async fn outcome_of(app: &Application, answer: Value) -> laravel::Result<DespatchAdvice> {
+    let _http = client::fake()
+        .with(TOKEN_URL, token())
+        .with(TICKET_URL, answer)
+        .with(SEND_URL, ticket());
+    let mut advice = signed(app).await;
+    let run = app.workflow(workflow_for(&advice)).await;
+    app.travel(10.seconds());
+    run.advance().await;
+    run.assert_completed();
+    advice.refresh().await?;
+    Ok(advice)
+}
+
+/// SUNAT's 4000 codes are observations on an accepted document.
+#[laravel::test]
+async fn an_observation_code_is_accepted_with_notes(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+
+    let advice = outcome_of(&app, json!({ "codRespuesta": "0", "arcCdr": cdr_with_code("4155") })).await?;
+
+    assert_eq!(advice.status, DespatchAdviceStatus::AcceptedWithNotes);
+    assert_eq!(advice.sunat_response_code.as_deref(), Some("4155"));
+    assert!(advice.cdr_path.is_some());
+    Ok(())
+}
+
+/// Codes under 2000 are processing exceptions, not a refusal of the document.
+#[laravel::test]
+async fn a_processing_exception_is_failed_and_can_be_sent_again(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+
+    let advice = outcome_of(
+        &app,
+        json!({ "codRespuesta": "99", "error": { "numError": "0109", "desError": "Servicio no disponible" } }),
+    )
+    .await?;
+
+    assert_eq!(advice.status, DespatchAdviceStatus::Failed);
+    assert_eq!(advice.sunat_response_code.as_deref(), Some("0109"));
+    // That ticket would answer the same forever: a retry must send again.
+    assert_eq!(advice.sunat_ticket, None);
+    let error = advice.error.unwrap();
+    assert!(
+        error.contains("0109 Servicio no disponible") && error.contains("ticket-1"),
+        "{error}"
+    );
+    Ok(())
+}
+
+#[laravel::test]
+async fn a_99_without_a_reason_is_not_a_rejection(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+
+    let advice = outcome_of(&app, json!({ "codRespuesta": "99" })).await?;
+
+    assert_eq!(advice.status, DespatchAdviceStatus::Failed);
+    Ok(())
+}
+
+#[laravel::test]
+async fn a_99_with_a_rejecting_cdr_is_a_rejection(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+
+    let advice = outcome_of(&app, json!({ "codRespuesta": "99", "arcCdr": cdr("rejected") })).await?;
+
+    assert_eq!(advice.status, DespatchAdviceStatus::Rejected);
+    assert_eq!(advice.sunat_response_code.as_deref(), Some("2335"));
+    assert_eq!(
+        advice.sunat_description.as_deref(),
+        Some("El documento electrónico ingresado ha sido alterado")
+    );
     Ok(())
 }
 
