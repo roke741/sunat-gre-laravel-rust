@@ -11,9 +11,11 @@ publish = false
 name = "app"
 
 [dependencies]
+include_dir = "0.7"
 jiff = "1.1"
 laravel-rust = { version = "=0.4.0", features = ["database-postgres", "redis", "sqs"] }
 mimalloc = "0.1"
+minijinja = { version = "2.24", features = ["loader"] }
 regex = "1"
 rust_decimal = { version = "1", default-features = false, features = ["std"] }
 serde = { version = "1", features = ["derive"] }
