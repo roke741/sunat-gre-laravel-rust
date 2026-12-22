@@ -11,5 +11,6 @@ pub mod seeders;
 pub mod services;
 pub mod sunat;
 pub mod testing;
+pub mod workflows;
 
 pub use app::{configure, create};

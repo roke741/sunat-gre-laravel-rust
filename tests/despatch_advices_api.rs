@@ -2,9 +2,12 @@ mod support;
 
 use app::models::{DespatchAdvice, DespatchAdviceStatus};
 use app::services::despatch_advices::{IssueError, IssueOutcome, build_signed, issue};
+use app::workflows::issue_despatch_advice::IssueDespatchAdvice;
+use laravel::model::update;
 use laravel::storage;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
+use laravel::workflow;
 use serde_json::Value;
 use support::{assert_xsd_valid, fixture_json, verify_independently};
 
@@ -251,5 +254,318 @@ async fn build_signed_has_no_side_effects(app: Application) -> laravel::Result<(
     verify_independently(&signed.xml).unwrap();
     assert_eq!(DespatchAdvice::query().count().await?, 0);
     disk.assert_missing(XML_PATH).await;
+    Ok(())
+}
+
+// HTTP API
+
+const API_KEY: &str = "test-api-key";
+const URL: &str = "/api/despatch-advices";
+
+async fn issued(input: &str) -> DespatchAdvice {
+    created(issue(fixture_json(input)).await.unwrap())
+}
+
+#[laravel::test]
+async fn requires_api_key(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    let id = issued("private_sale").await.id;
+    let input = fixture_json("private_sale");
+
+    for token in [None, Some(""), Some("wrong"), Some("test-api-key-and-more")] {
+        for (method, url) in [
+            ("GET", format!("{URL}/{id}")),
+            ("GET", format!("{URL}/{id}/xml")),
+            ("GET", format!("{URL}/{id}/cdr")),
+            ("POST", format!("{URL}/{id}/retry")),
+            ("POST", URL.to_string()),
+        ] {
+            let mut request = if method == "GET" {
+                app.get(&url)
+            } else {
+                app.post(&url).json(&input)
+            };
+            if let Some(token) = token {
+                request = request.token(token);
+            }
+            request
+                .await
+                .assert_status(401)
+                .assert_exact_json(json!({ "message": "Unauthenticated." }));
+        }
+    }
+    workflows.assert_nothing_started();
+    Ok(())
+}
+
+#[laravel::test]
+async fn store_returns_202(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+
+    let response = app.post(URL).token(API_KEY).json(fixture_json("private_sale")).await;
+
+    let advice = DespatchAdvice::query().first().await?.unwrap();
+    response.assert_status(202).assert_exact_json(json!({
+        "id": advice.id,
+        "type": "sender",
+        "series": "T001",
+        "number": 1,
+        "status": "signed",
+        "sunat": { "ticket": null, "response_code": null, "description": null, "notes": [] },
+        "error": null,
+    }));
+    disk.assert_exists(XML_PATH).await;
+    workflows.assert_started_where::<IssueDespatchAdvice>(|run| run.despatch_advice_id == advice.id);
+    Ok(())
+}
+
+#[laravel::test]
+async fn repeat_returns_200_same_id(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    let mut advice = issued("private_sale").await;
+    update!(advice {
+        status: DespatchAdviceStatus::Accepted
+    })
+    .await?;
+
+    let response = app.post(URL).token(API_KEY).json(fixture_json("private_sale")).await;
+
+    response
+        .assert_ok()
+        .assert_json(json!({ "id": advice.id, "status": "accepted" }));
+    workflows.assert_nothing_started();
+    Ok(())
+}
+
+/// The first request may have died between storing the record and starting
+/// its workflow; repeating it must not leave the document unsent.
+#[laravel::test]
+async fn repeat_starts_a_document_that_was_never_sent(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    let id = issued("private_sale").await.id;
+
+    let response = app.post(URL).token(API_KEY).json(fixture_json("private_sale")).await;
+
+    response.assert_ok().assert_json(json!({ "id": id }));
+    workflows.assert_started_where::<IssueDespatchAdvice>(|run| run.despatch_advice_id == id);
+    Ok(())
+}
+
+#[laravel::test]
+async fn conflict_returns_409(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    issued("private_sale").await;
+    let mut changed = fixture_json("private_sale");
+    changed["note"] = json!("Another note");
+
+    let response = app.post(URL).token(API_KEY).json(changed).await;
+
+    response.assert_status(409).assert_exact_json(json!({
+        "message": "Another document with this series and number already exists.",
+    }));
+    workflows.assert_nothing_started();
+    Ok(())
+}
+
+#[laravel::test]
+async fn validation_errors_are_422_with_paths(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    let mut input = fixture_json("private_sale");
+    input["series"] = json!("X001");
+    input["items"][0]["quantity"] = json!("-1");
+
+    let response = app.post(URL).token(API_KEY).json(input).await;
+
+    let response = response.assert_status(422);
+    let body: Value = response.json();
+    assert_eq!(body["message"], "The given data was invalid.");
+    assert!(body["errors"]["series"][0].is_string(), "{body}");
+    assert!(body["errors"]["items[0].quantity"][0].is_string(), "{body}");
+    assert_eq!(DespatchAdvice::query().count().await?, 0);
+    workflows.assert_nothing_started();
+    Ok(())
+}
+
+#[laravel::test]
+async fn carrier_type_is_422_not_supported(app: Application) {
+    travel_to_fixture_day(&app);
+    let mut input = fixture_json("private_sale");
+    input["type"] = json!("carrier");
+
+    let response = app.post(URL).token(API_KEY).json(input).await;
+
+    response.assert_status(422).assert_exact_json(json!({
+        "message": "The given data was invalid.",
+        "errors": { "type": ["The document type \"carrier\" is not supported yet."] },
+    }));
+}
+
+fn app_in_production() -> Application {
+    app::testing::configure().with_env("APP_DEBUG", "false").create()
+}
+
+#[laravel::test(app = app_in_production)]
+async fn internal_errors_do_not_leak_details(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    disk.put(&format!("{XML_PATH}/blocker"), b"x").await?;
+
+    let response = app.post(URL).token(API_KEY).json(fixture_json("private_sale")).await;
+
+    response
+        .assert_status(500)
+        .assert_exact_json(json!({ "message": "Server Error" }));
+    Ok(())
+}
+
+fn app_with_expired_certificate() -> Application {
+    app::testing::configure()
+        .with_env("APP_DEBUG", "false")
+        .with_env(
+            "SUNAT_CERTIFICATE_PATH",
+            concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/certs/expired.pfx"),
+        )
+        .create()
+}
+
+#[laravel::test(app = app_with_expired_certificate)]
+async fn certificate_problems_are_explained(app: Application) {
+    travel_to_fixture_day(&app);
+
+    let response = app.post(URL).token(API_KEY).json(fixture_json("private_sale")).await;
+
+    response.assert_status(500).assert_exact_json(json!({
+        "message": "The certificate expired on 2020-01-02T00:00:00Z.",
+    }));
+}
+
+#[laravel::test]
+async fn show_returns_status(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    let mut advice = issued("private_sale").await;
+    let notes = json!(["4000 - Observation"]);
+    update!(advice {
+        status: DespatchAdviceStatus::AcceptedWithNotes,
+        sunat_ticket: "ticket-1",
+        sunat_response_code: "0",
+        sunat_description: "Accepted",
+        sunat_notes: notes,
+    })
+    .await?;
+
+    let response = app.get(format!("{URL}/{}", advice.id)).token(API_KEY).await;
+
+    response.assert_ok().assert_exact_json(json!({
+        "id": advice.id,
+        "type": "sender",
+        "series": "T001",
+        "number": 1,
+        "status": "accepted_with_notes",
+        "sunat": {
+            "ticket": "ticket-1",
+            "response_code": "0",
+            "description": "Accepted",
+            "notes": ["4000 - Observation"],
+        },
+        "error": null,
+    }));
+    app.get(format!("{URL}/999999")).token(API_KEY).await.assert_status(404);
+    Ok(())
+}
+
+#[laravel::test]
+async fn xml_download(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    let id = issued("private_sale").await.id;
+
+    let response = app.get(format!("{URL}/{id}/xml")).token(API_KEY).await;
+
+    let response = response.assert_ok().assert_header("content-type", "application/xml");
+    assert_eq!(response.text().as_bytes(), &disk.get(XML_PATH).await?[..]);
+    Ok(())
+}
+
+#[laravel::test]
+async fn cdr_404_until_available(app: Application) -> laravel::Result<()> {
+    let disk = storage::fake("local")?;
+    travel_to_fixture_day(&app);
+    let mut advice = issued("private_sale").await;
+    let url = format!("{URL}/{}/cdr", advice.id);
+    app.get(&url).token(API_KEY).await.assert_status(404);
+    let path = "despatch-advices/20123456786-09-T001-1-cdr.xml";
+    disk.put(path, b"<cdr/>").await?;
+    update!(advice { cdr_path: path }).await?;
+
+    let response = app.get(&url).token(API_KEY).await;
+
+    let response = response.assert_ok().assert_header("content-type", "application/xml");
+    assert_eq!(response.text(), "<cdr/>");
+    Ok(())
+}
+
+#[laravel::test]
+async fn retry_only_when_failed(app: Application) -> laravel::Result<()> {
+    use DespatchAdviceStatus::*;
+    let _disk = storage::fake("local")?;
+    let workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    let mut advice = issued("private_sale").await;
+    let url = format!("{URL}/{}/retry", advice.id);
+
+    for status in [Signed, Sent, Accepted, AcceptedWithNotes, Rejected] {
+        update!(advice { status }).await?;
+        app.post(&url).token(API_KEY).await.assert_status(409);
+        advice.refresh().await?;
+        assert_eq!(advice.status, status);
+    }
+    workflows.assert_nothing_started();
+
+    update!(advice {
+        status: Failed,
+        error: "SUNAT is unavailable"
+    })
+    .await?;
+    app.post(&url)
+        .token(API_KEY)
+        .await
+        .assert_status(202)
+        .assert_json(json!({ "status": "signed", "error": null }));
+    workflows.assert_started_times::<IssueDespatchAdvice>(1);
+
+    // Already restarted: a second click must not start it again.
+    app.post(&url).token(API_KEY).await.assert_status(409);
+    workflows.assert_started_times::<IssueDespatchAdvice>(1);
+    Ok(())
+}
+
+#[laravel::test]
+async fn retry_with_a_ticket_goes_back_to_sent(app: Application) -> laravel::Result<()> {
+    let _disk = storage::fake("local")?;
+    let _workflows = workflow::fake();
+    travel_to_fixture_day(&app);
+    let mut advice = issued("private_sale").await;
+    update!(advice {
+        status: DespatchAdviceStatus::Failed,
+        sunat_ticket: "ticket-1"
+    })
+    .await?;
+
+    let response = app.post(format!("{URL}/{}/retry", advice.id)).token(API_KEY).await;
+
+    response.assert_status(202).assert_json(json!({ "status": "sent" }));
     Ok(())
 }

@@ -136,8 +136,11 @@ fn invalid_type(message: &str) -> IssueError {
 
 fn certificate(sunat: &Sunat) -> Result<Certificate, SigningError> {
     let path = &sunat.certificate_path;
-    let file = std::fs::read(path)
-        .map_err(|error| SigningError::InvalidCertificate(format!("could not read {}: {error}", path.display())))?;
+    let file = std::fs::read(path).map_err(|error| {
+        // The error reaches API clients; the server path stays in the log.
+        tracing::error!("could not read the certificate {}: {error}", path.display());
+        SigningError::InvalidCertificate("the file could not be read".into())
+    })?;
     Certificate::from_pkcs12(&file, &sunat.certificate_password)
 }
 
