@@ -1,12 +1,17 @@
-# Laravel for Rust 0.4.0 — idioms for this app
+# Laravel for Rust 0.5.0 — idioms for this app
 
-- Version: `laravel-rust =0.4.0` (pinned). Verified against the crate's bundled docs and sources.
-- Docs: `~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/laravel-rust-0.4.0/docs/*.md`
+- Version: `laravel-rust =0.5.0` (pinned). Written against 0.4.0; the app compiles and passes its tests on 0.5.0.
+- Docs: `~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/laravel-rust-0.5.0/docs/*.md`
   (or `node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs`). Sibling crates
-  `laravel-rust-{http,client,database,workflow,core,...}-0.4.0` hold the sources.
+  `laravel-rust-{http,client,database,workflow,core,...}-0.5.0` hold the sources.
 - **Rule: read these docs again when a snippet here is not enough. Never guess from Laravel PHP,
   Axum or other Rust frameworks.**
 - Names below marked *(renamed)* are adapted to this app; everything else is verbatim API.
+
+**Since 0.5.0:** if the database connection drops during a query outside a transaction, the framework
+reconnects and runs it once more, writes included. A write that was already committed can run twice:
+an insert then hits its unique index, and a conditional `update!` reports 0 rows. Keep the unique index
+on `(type_code, series, number)`.
 
 ## 0. Contradictions with the plan (read first)
 
