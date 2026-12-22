@@ -1,8 +1,8 @@
 use jiff::Timestamp;
 use p12_keystore::{KeyStore, Pkcs12ImportPolicy};
-use rsa::pkcs1v15::SigningKey;
+use rsa::pkcs1v15::{Signature, SigningKey};
 use rsa::pkcs8::{DecodePrivateKey, DecodePublicKey};
-use rsa::signature::{SignatureEncoding, Signer};
+use rsa::signature::{Keypair, SignatureEncoding, Signer, Verifier};
 use rsa::{PrivateKey, PublicKey};
 use sha2::Sha256;
 use x509_cert::der::{Decode, Encode};
@@ -72,6 +72,12 @@ impl Certificate {
     /// RSA PKCS#1 v1.5 signature with SHA-256.
     pub(crate) fn sign(&self, data: &[u8]) -> Result<Vec<u8>, SigningError> {
         Ok(self.signing_key.try_sign(data).map_err(invalid)?.to_vec())
+    }
+
+    /// Whether `signature` is this certificate's signature of `data`.
+    pub(crate) fn verifies(&self, data: &[u8], signature: &[u8]) -> bool {
+        Signature::try_from(signature)
+            .is_ok_and(|signature| self.signing_key.verifying_key().verify(data, &signature).is_ok())
     }
 }
 

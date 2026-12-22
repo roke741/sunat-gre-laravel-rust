@@ -1,4 +1,5 @@
 mod inspire;
+mod preview_despatch_advice;
 
 use laravel::schedule::{self, Schedule};
 

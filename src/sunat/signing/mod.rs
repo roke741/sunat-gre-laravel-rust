@@ -18,6 +18,7 @@ use sha2::{Digest, Sha256};
 const DS_NAMESPACE: &str = "http://www.w3.org/2000/09/xmldsig#";
 const EXT_NAMESPACE: &str = "urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2";
 const SIGNATURE_ID: &str = "SignatureSP";
+const SIGNATURE_END: &str = "</ds:Signature>";
 
 #[derive(Debug, thiserror::Error)]
 pub enum SigningError {
@@ -31,6 +32,8 @@ pub enum SigningError {
     Expired(String),
     #[error("The XML has no empty ext:ExtensionContent to hold the signature.")]
     NoSignatureSlot,
+    #[error("The signature is not valid: {0}.")]
+    InvalidSignature(String),
     #[error("Invalid XML: {0}")]
     InvalidXml(String),
 }
@@ -85,6 +88,43 @@ pub fn sign(xml: &str, certificate: &Certificate) -> Result<SignedXml, SigningEr
         xml: format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n{document}"),
         digest_value,
     })
+}
+
+/// Checks a document signed by [`sign`]: its content still matches the digest
+/// and the signature is the certificate's.
+pub fn verify(xml: &str, certificate: &Certificate) -> Result<(), SigningError> {
+    let broken = |reason: &str| SigningError::InvalidSignature(reason.into());
+    let document = strip_declaration(xml);
+    let start = document
+        .find("<ds:Signature ")
+        .ok_or_else(|| broken("there is no signature"))?;
+    let end = document
+        .find(SIGNATURE_END)
+        .map(|at| at + SIGNATURE_END.len())
+        .filter(|end| *end > start)
+        .ok_or_else(|| broken("there is no signature"))?;
+    let signature = &document[start..end];
+    let unsigned = format!("{}{}", &document[..start], &document[end..]);
+
+    let digest = BASE64.encode(Sha256::digest(canonicalize(&unsigned)?.as_bytes()));
+    if element_text(signature, "ds:DigestValue") != Some(digest.as_str()) {
+        return Err(broken("the document changed after signing"));
+    }
+    let signed_info = element_text(signature, "ds:SignedInfo").ok_or_else(|| broken("there is no SignedInfo"))?;
+    let signed_info = format!("<ds:SignedInfo xmlns:ds=\"{DS_NAMESPACE}\">{signed_info}</ds:SignedInfo>");
+    let value = element_text(signature, "ds:SignatureValue")
+        .and_then(|value| BASE64.decode(value).ok())
+        .ok_or_else(|| broken("there is no readable SignatureValue"))?;
+    if !certificate.verifies(canonicalize(&signed_info)?.as_bytes(), &value) {
+        return Err(broken("it was not made with this certificate"));
+    }
+    Ok(())
+}
+
+/// The content of an attribute-less element, as [`sign`] writes them.
+fn element_text<'a>(xml: &'a str, name: &str) -> Option<&'a str> {
+    let (_, rest) = xml.split_once(&format!("<{name}>"))?;
+    Some(rest.split_once(&format!("</{name}>"))?.0)
 }
 
 /// Finds the first `ext:ExtensionContent` with no child element, expands it

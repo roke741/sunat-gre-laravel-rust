@@ -56,7 +56,7 @@ pub fn build_signed(input: &Value) -> Result<(PreparedDocument, SignedXml), Issu
     let xml = XmlRenderer::embedded()
         .render(document.template, &document.context)
         .map_err(internal)?;
-    let signed = sign(&xml, &certificate(&sunat)?)?;
+    let signed = sign(&xml, &load_certificate(&sunat)?)?;
 
     Ok((document, signed))
 }
@@ -134,7 +134,7 @@ fn invalid_type(message: &str) -> IssueError {
     IssueError::Validation(ValidationErrors::single("type", message))
 }
 
-fn certificate(sunat: &Sunat) -> Result<Certificate, SigningError> {
+pub fn load_certificate(sunat: &Sunat) -> Result<Certificate, SigningError> {
     let path = &sunat.certificate_path;
     let file = std::fs::read(path).map_err(|error| {
         // The error reaches API clients; the server path stays in the log.

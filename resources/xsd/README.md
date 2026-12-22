@@ -5,5 +5,5 @@ These are the `xsd/common/` and `xsd/maindoc/UBL-DespatchAdvice-2.1.xsd` schemas
 An empty `ext:ExtensionContent` is invalid under these schemas, so validate the signed document, not the unsigned one.
 
 ```sh
-xmllint --noout --schema tests/fixtures/xsd/maindoc/UBL-DespatchAdvice-2.1.xsd signed.xml
+xmllint --noout --schema resources/xsd/maindoc/UBL-DespatchAdvice-2.1.xsd signed.xml
 ```

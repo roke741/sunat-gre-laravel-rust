@@ -51,7 +51,7 @@ pub fn assert_xsd_valid(xml: &str) {
         r#"<ext:ExtensionContent><placeholder xmlns="urn:test:signature"/></ext:ExtensionContent>"#,
     );
     let schema = format!(
-        "{}/tests/fixtures/xsd/maindoc/UBL-DespatchAdvice-2.1.xsd",
+        "{}/resources/xsd/maindoc/UBL-DespatchAdvice-2.1.xsd",
         env!("CARGO_MANIFEST_DIR")
     );
     let mut child = Command::new("xmllint")
