@@ -150,7 +150,7 @@ pub fn is_ubigeo(code: &str) -> bool {
     UBIGEOS.contains(code)
 }
 
-/// Catalog 03 (UN/ECE Recommendation 20).
+/// Catalog 03: SUNAT's own list, which keeps codes UN/ECE has retired.
 pub fn is_unit_code(code: &str) -> bool {
     UNIT_CODES.contains(code)
 }

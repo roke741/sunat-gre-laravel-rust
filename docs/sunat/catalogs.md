@@ -3,7 +3,7 @@
 Catalogs and special indicators that the sender despatch advice (*Guía de Remisión Electrónica Remitente*, UBL 2.1 `DespatchAdvice`, `CustomizationID` 2.0) uses. Rule codes such as `ERR-3417` or `OBS-4375` are SUNAT return codes. `ERR` rejects the document. `OBS` is accepted with an observation. See `gre-validation-rules.md` for the full rule table.
 
 **Primary source.** SUNAT, *Reglas de Validación publicado al 20.06.2026* (GRE validation workbook, sheets `Catálogos` and `Guía-Remitente2_0`, change log to 2026-06-20):
-`https://cpe.sunat.gob.pe/sites/default/files/2026-06/Reglas%20de%20Validaci%C3%B3n%20publicado%20al%2020.06.2026_0.xlsx` (SHA-256 `2464f123…a4fa`). cpe.sunat.gob.pe blocks automated clients (Cloudflare 403), so the file was taken from the Internet Archive copy of that exact URL. The SUNAT page "Sistemas de emisión" (`https://cpe.sunat.gob.pe/node/116`) now lists a newer workbook, *ValidacionesGREv20261106_publicacion_v1.0.xlsx* (06.11.2026), but it could not be downloaded. Its catalogs 06, 18, 20 and 61 were compared through the `thegreenter/sunat-catalog` generator output (commit of 2026-12-02, built from that file). They are identical to the 20.06.2026 file.
+`https://cpe.sunat.gob.pe/sites/default/files/2026-06/Reglas%20de%20Validaci%C3%B3n%20publicado%20al%2020.06.2026_0.xlsx` (SHA-256 `2464f123…a4fa`). cpe.sunat.gob.pe blocks automated clients (Cloudflare 403), so the file was taken from the Internet Archive copy of that exact URL. The newer workbook, *ValidacionesGREv20261106_publicacion_v1.0.xlsx* (06.11.2026), is kept in [`sources/`](sources/README.md). Its catalogs 62, 63, 64 and D-37 and the keyword list are identical to our data files; catalog 65 has the same units.
 
 ---
 
@@ -56,7 +56,7 @@ XML: `/DespatchAdvice/cac:Shipment/cbc:HandlingCode` (`listAgencyName="PE:SUNAT"
 
 Rules common to every reason: related types 91 and 92 are allowed only with reason 19 (ERR-3445). Related types 50 and 52 are allowed only with 08, 09, 13 (50 only) and 19 (ERR-3445). The net weight (`cbc:NetWeightMeasure`) and the weight-difference reason (`cbc:Information`) are allowed only with 08, 09 and 19 (ERR-3395, ERR-3418).
 
-Source: SUNAT *Reglas de Validación publicado al 20.06.2026* (`…/2026-06/Reglas%20de%20Validaci%C3%B3n%20publicado%20al%2020.06.2026_0.xlsx`, sheets `Catálogos` and `Guía-Remitente2_0`). Catalog cross-checked against *ValidacionesGREv20261106_publicacion_v1.0.xlsx* through `github.com/thegreenter/sunat-catalog` `resources/gre/catalogs/20.php`. The 2026-10-01 deltas (ERR-3633/3634/3635, OBS-4320) are UNCONFIRMED in wording (sources: greenter `resources/gre/return-codes.php` messages and the LLB Solutions summary `https://llbsolutions.com/es/sunat-actualiza-validaciones-gre-peru-octubre-2026/`). Retrieved 2026-12-20.
+Source: SUNAT *Reglas de Validación publicado al 20.06.2026* (`…/2026-06/Reglas%20de%20Validaci%C3%B3n%20publicado%20al%2020.06.2026_0.xlsx`, sheets `Catálogos` and `Guía-Remitente2_0`). Catalog cross-checked against *ValidacionesGREv20261106_publicacion_v1.0.xlsx* through `github.com/thegreenter/sunat-catalog` `resources/gre/catalogs/20.php`. The 2026-10-01 changes (ERR-3633/3634/3635, OBS-4320) are confirmed in that workbook. Retrieved 2026-12-20.
 
 ---
 
@@ -159,9 +159,9 @@ Source: SUNAT *Reglas de Validación publicado al 20.06.2026*, sheet `Catálogos
 | Gross weight of selected items (`transfer.items_gross_weight` (new), reasons 08/09/19 only) | `cac:Shipment/cbc:NetWeightMeasure@unitCode` | `KGM` only (ERR-3398) |
 | Item quantity (`items[].unit_code`) | `cac:DespatchLine/cbc:DeliveredQuantity@unitCode` | Catalog 03 (UN/ECE Rec. 20 rev. 13) for reasons other than 08/09/13/19 (OBS-4320, observation only). Catalog 03 or 65 for 13. Catalog 65 (GRE units for DAM/DS) for 08/09/19 with a related 50/52 (ERR-3446), and since 2026-10-01 also for 13 with a related 50. `U` for 19 with a related 91 (ERR-3446). Optional attributes: `unitCodeListID="UN/ECE rec 20"` and `unitCodeListAgencyName="United Nations Economic Commission for Europe"` (OBS-4258/4259). |
 
-The catalog 03 and 65 code lists are not reproduced here.
+The code lists are in `resources/data/unit_codes.csv` (catalog 03) and `resources/data/customs_units.csv` (catalog 65). The workbook only points to UN/ECE Rec. 20 rev. 13 for catalog 03, so our list comes from the catalog file SUNAT ships with its own validator (SFS).
 
-Source: SUNAT *Reglas de Validación publicado al 20.06.2026*, sheet `Guía-Remitente2_0` items 24, 26 and 75, and sheet `Catálogos` Nos. 03 and 65. The OBS-4320 change for reason 13 is UNCONFIRMED (source: LLB Solutions summary of the 2026-10-01 update). Retrieved 2026-12-20.
+Source: SUNAT *Reglas de Validación publicado al 20.06.2026*, sheet `Guía-Remitente2_0` items 24, 26 and 75, and sheet `Catálogos` Nos. 03 and 65. The OBS-4320 change for reason 13 is confirmed in the 06.11.2026 workbook. Retrieved 2026-12-20.
 
 ---
 

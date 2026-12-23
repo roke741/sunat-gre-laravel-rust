@@ -1737,8 +1737,8 @@ static MANIFEST_DOCUMENT: LazyLock<Regex> = LazyLock::new(|| regex(r"^[A-Z0-9/\\
 static MANIFEST_LINE: LazyLock<Regex> = LazyLock::new(|| regex(r"^[1-9][0-9]{0,4}$"));
 
 const REASON_13_REGIMES: &[&str] = &[
-    "20", "21", "30", "36", "70", "71", "72", "74", "75", "80", "82", "90", "49", "51", "52", "60", "73", "86", "89",
-    "XC", "XG", "81",
+    "20", "21", "30", "36", "70", "71", "72", "74", "75", "80", "82", "49", "51", "52", "60", "73", "86", "89", "XC",
+    "XG", "81",
 ];
 
 fn regime(dam: &str) -> &str {
