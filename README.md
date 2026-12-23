@@ -79,6 +79,7 @@ A document goes from `signed` to `sent`, and ends in one of these:
 | `src/services/`, `src/workflows/` | Issuing, sending and polling |
 | `src/http/`, `src/console/` | API and preview command |
 | `docs/sunat/` | SUNAT's rules and catalogs, mapped to fields and tests |
+| `docs/sunat/gre-changes-2026.md` | SUNAT's 2026 changes and a checklist to review any GRE system |
 
 The signature is checked in the tests with an independent implementation, and every
 sample document validates against the UBL 2.1 schema.
