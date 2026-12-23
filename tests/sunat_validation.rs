@@ -344,6 +344,12 @@ rejects!(rejects_export_dam_with_wrong_regime: f("export"), |i| {
 rejects!(rejects_reason_19_dam_with_wrong_regime: f("foreign_goods_manifest"), |i| {
     i["related_documents"] = json!([{ "type": "50", "series_number": "118-2026-40-1" }]);
 } => "related_documents[0].series_number", "The customs regime does not match a transfer of foreign goods.");
+// SUNAT withdrew regime 90 on 2026-10-01.
+rejects!(rejects_reason_13_dam_with_regime_90: f("other_reason"), |i| {
+    i["related_documents"] = json!([{ "type": "50", "series_number": "118-2026-90-123456" }]);
+    i["items"][0]["unit_code"] = json!("U");
+    i["items"][1]["unit_code"] = json!("U");
+} => "related_documents[0].series_number", "The DAM regime is not allowed for reason 13.");
 rejects!(rejects_reason_13_dam_with_wrong_regime: f("other_reason"), |i| {
     i["related_documents"] = json!([{ "type": "50", "series_number": "118-2026-10-1" }]);
 } => "related_documents[0].series_number", "The DAM regime is not allowed for reason 13.");
@@ -858,7 +864,13 @@ rejects!(rejects_item_without_unit_code: f("private_sale"), |i| { remove(&mut i[
     => "items[0].unit_code", "The item unit of measure is required.");
 rejects!(rejects_unknown_item_unit_code: f("private_sale"), |i| { i["items"][0]["unit_code"] = json!("XXX"); }
     => "items[0].unit_code", "The item unit of measure is not a valid UN/ECE code.");
-rejects!(rejects_deleted_un_ece_unit_code: f("private_sale"), |i| { i["items"][0]["unit_code"] = json!("BX"); }
+// UN/ECE retired these codes, but SUNAT's catalog 03 still lists them.
+accepts!(accepts_retired_unit_codes_in_catalog_03: f("private_sale"), |i| {
+    i["items"][0]["unit_code"] = json!("BX");
+    i["items"][1]["unit_code"] = json!("PK");
+});
+// The reverse: a current UN/ECE code that catalog 03 does not have.
+rejects!(rejects_unit_code_outside_catalog_03: f("private_sale"), |i| { i["items"][0]["unit_code"] = json!("NTU"); }
     => "items[0].unit_code", "The item unit of measure is not a valid UN/ECE code.");
 rejects!(rejects_reason_other_unknown_unit_code: f("other_reason"), |i| { i["items"][0]["unit_code"] = json!("XXX"); }
     => "items[0].unit_code", "The item unit of measure is not valid for this transfer.");

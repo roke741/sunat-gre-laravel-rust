@@ -65,7 +65,7 @@ address is the wrong one.
 
 **Optional second opinion.** SUNAT's offline validator (SFS) may check the file
 too. We could not confirm from an official source that the current SFS supports
-GRE 2.0 with the validation rules of June 2026, so an SFS error about a rule is a
+GRE 2.0 with the current validation rules (November 2026), so an SFS error about a rule is a
 reason to investigate, not proof that the document is wrong.
 
 **Do not continue unless** `cargo test` passes and the preview says `OK`.
