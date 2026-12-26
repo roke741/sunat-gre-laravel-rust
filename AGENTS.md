@@ -43,6 +43,8 @@ Read these before changing or reviewing anything about GRE documents, here or in
 - `docs/sunat/catalogs.md` — Catalogs. The code lists are in `resources/data/`.
 - `docs/sunat/sources/README.md` — SUNAT's workbook and how to look for a newer one. Check for a newer version before relying on these rules.
 
+For an electronic invoicing system (factura, boleta, notes), start with `docs/invoicing-handoff.md`: what can be reused from here, how invoices differ, and what is still unconfirmed.
+
 ## Skills
 
 Load the relevant skill under `.agents/skills/` when working on these areas:
