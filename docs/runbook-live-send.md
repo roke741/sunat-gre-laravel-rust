@@ -84,6 +84,9 @@ In another, start the scheduler, which recovers a send interrupted by a crash:
 laravel schedule:work
 ```
 
+The recovery waits until the send is 15 minutes overdue, so allow about 20 minutes
+after a crash.
+
 In a third (`-s` keeps the key off the screen; type it when asked):
 
 ```sh
